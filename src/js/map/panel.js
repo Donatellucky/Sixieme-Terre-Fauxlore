@@ -27,7 +27,10 @@ const panelCount = document.getElementById('panel-count');
 function getProvinceSystem() {
     const system = window.provinceSystem;
 
-    if (!system?.registry || !system?.controller) {
+    if (
+    typeof system?.getAllProvinces !== 'function' ||
+    typeof system?.selectProvince !== 'function'
+    ) {
         console.warn(
             'ProvincePanel: новая система провинций ещё не готова.'
         );
@@ -60,7 +63,7 @@ function getProvincesList() {
         return [];
     }
 
-    return system.registry.getAllProvinces();
+    return system.getAllProvinces();
 }
 
 /**
@@ -296,7 +299,7 @@ async function selectProvinceFromPanel(provinceId) {
     closeProvincePanel();
 
     try {
-        const selected = await system.controller.selectProvince(
+        const selected = await system.selectProvince(
             provinceId,
             {
                 focus: true,

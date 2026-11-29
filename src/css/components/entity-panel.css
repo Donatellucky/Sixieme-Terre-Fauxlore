@@ -352,3 +352,82 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================================
+   ВКЛАДКИ КАРТОЧКИ СУЩНОСТИ
+   ========================================================= */
+
+.entity-tabs {
+    display: flex;
+    gap: 5px;
+
+    margin: -4px 0 16px;
+    padding-bottom: 8px;
+
+    overflow-x: auto;
+
+    border-bottom: 1px solid
+        rgba(201, 164, 91, 0.25);
+}
+
+.entity-tab {
+    flex: 0 0 auto;
+
+    padding: 8px 10px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    color: var(--color-text);
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    opacity: 0.65;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.entity-tab:hover {
+    opacity: 1;
+    background: rgba(201, 164, 91, 0.08);
+}
+
+.entity-tab.is-active {
+    opacity: 1;
+
+    color: var(--color-gold-light);
+
+    background: rgba(201, 164, 91, 0.12);
+
+    border-color:
+        rgba(201, 164, 91, 0.4);
+}
+
+.entity-tab-content[hidden] {
+    display: none;
+}
+
+.entity-empty {
+    margin: 8px 0;
+
+    font-size: 0.82rem;
+    line-height: 1.5;
+
+    opacity: 0.55;
+}
+
+.entity-description {
+    font-size: 0.85rem;
+    line-height: 1.6;
+
+    opacity: 0.85;
+}

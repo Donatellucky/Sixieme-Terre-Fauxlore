@@ -25,23 +25,18 @@ export function initMeasurementTool(map) {
     let measurementType = 'distance';
 
     function setProvinceInteraction(enabled) {
-        const provinceLayer = window.provinceLayer;
-        if (!provinceLayer) return;
+    const provinceSystem = window.provinceSystem;
 
-        provinceLayer.eachLayer(layer => {
-            if (enabled) {
-                if (layer._measurementWasInteractive !== undefined) {
-                    layer.options.interactive =
-                        layer._measurementWasInteractive;
-                    delete layer._measurementWasInteractive;
-                }
-            } else if (layer._measurementWasInteractive === undefined) {
-                layer._measurementWasInteractive =
-                    layer.options.interactive !== false;
-                layer.options.interactive = false;
-            }
-        });
+    if (!provinceSystem) {
+        return;
     }
+
+    provinceSystem.setInteractive(enabled);
+    }
+
+    window.addEventListener('province-system:ready', () => {
+        setProvinceInteraction(!active);
+    });
 
     function calculateDistance() {
         let distance = 0;

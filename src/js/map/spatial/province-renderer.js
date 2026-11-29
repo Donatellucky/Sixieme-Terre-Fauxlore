@@ -148,6 +148,9 @@ export function createProvinceRenderer({
     // Управление видимостью всей новой геометрии.
     let visible = true;
 
+    // Управление взаимодействием с полигонами.
+    let interactive = true;
+
     // После destroy новые операции запрещены.
     let destroyed = false;
 
@@ -245,6 +248,10 @@ export function createProvinceRenderer({
 
                 if (typeof onProvinceClick === 'function') {
                     featureLayer.on('click', (event) => {
+                        if (!interactive) {
+                            return;
+                        }
+
                         onProvinceClick({
                             provinceId,
                             feature,
@@ -496,6 +503,23 @@ async function highlightProvince(provinceId) {
         }
     }
 
+    /**
+     * Включает или отключает взаимодействие
+     * с геометрией провинций.
+     *
+     * Геометрия остаётся видимой.
+     * Отключается только обработка указателя
+     * на области панели провинций.
+     */
+    function setInteractive(enabled) {
+        interactive = Boolean(enabled);
+
+        provincePane.style.pointerEvents =
+            interactive ? 'auto' : 'none';
+
+        return interactive;
+    }
+
         /**
      * Перемещает карту к провинции по её пространственному индексу.
      *
@@ -535,6 +559,7 @@ async function highlightProvince(provinceId) {
             registeredProvinces: provinceLayers.size,
             highlightedProvinceId,
             visible,
+            interactive,
         };
     }
 
@@ -579,6 +604,7 @@ async function highlightProvince(provinceId) {
 
         isTileRendered,
         setVisible,
+        setInteractive,
 
         getStats,
         destroy,

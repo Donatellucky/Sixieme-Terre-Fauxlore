@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "objects": [
+    {
+      "id": "CITY-00001",
+      "category": "CITY",
+      "name": "Столица Саксена",
+      "description": "Рай для эльфят",
+      "location": {
+        "position": {
+          "x": 500,
+          "y": 9500
+        }
+      },
+      "roles": ["CAPITAL"],
+      "components": [],
+      "attributes": {},
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "capital"
+      },
+      "legacy": {
+        "id": "001",
+        "type": "capital",
+        "wikiUrl": "/wiki/capital"
+      }
+    },
+    {
+      "id": "CITY-00002",
+      "category": "CITY",
+      "name": "Город Саксена",
+      "description": "Без стен",
+      "location": {
+        "position": {
+          "x": 200,
+          "y": 9000
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {
+        "fortification": "NONE"
+      },
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "town"
+      },
+      "legacy": {
+        "id": "007",
+        "type": "town",
+        "wikiUrl": "/wiki/town"
+      }
+    },
+    {
+      "id": "CITY-00003",
+      "category": "CITY",
+      "name": "Стенка Саксена",
+      "description": "Стены",
+      "location": {
+        "position": {
+          "x": 200,
+          "y": 9000
+        }
+      },
+      "roles": [],
+      "components": [
+        {
+          "type": "FORTIFICATIONS",
+          "status": "ACTIVE"
+        }
+      ],
+      "attributes": {},
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "walled_city"
+      },
+      "legacy": {
+        "id": "008",
+        "type": "walled_city",
+        "wikiUrl": "/wiki/walled_city"
+      }
+    },
+    {
+      "id": "PORT-00001",
+      "category": "PORT",
+      "name": "Порт Саксена",
+      "description": "Торговля эльфят",
+      "location": {
+        "position": {
+          "x": 500,
+          "y": 9600
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {},
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "port"
+      },
+      "legacy": {
+        "id": "003",
+        "type": "port",
+        "wikiUrl": "/wiki/port"
+      }
+    },
+    {
+      "id": "FORT-00001",
+      "category": "FORT",
+      "name": "Дурзал-Брок",
+      "description": "Крепость",
+      "location": {
+        "position": {
+          "x": 300,
+          "y": 8000
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {
+        "level": 1
+      },
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "fortress_1"
+      },
+      "legacy": {
+        "id": "009",
+        "type": "fortress_1",
+        "wikiUrl": "/wiki/fortress_1"
+      }
+    },
+    {
+      "id": "FORT-00002",
+      "category": "FORT",
+      "name": "Дурзал-Брок 2",
+      "description": "Крепость",
+      "location": {
+        "position": {
+          "x": 300,
+          "y": 7900
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {
+        "level": 2
+      },
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "fortress_2"
+      },
+      "legacy": {
+        "id": "010",
+        "type": "fortress_2",
+        "wikiUrl": "/wiki/fortress_2"
+      }
+    },
+    {
+      "id": "FORT-00003",
+      "category": "FORT",
+      "name": "Дурзал-Брок 3",
+      "description": "Крепость",
+      "location": {
+        "position": {
+          "x": 300,
+          "y": 7800
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {
+        "level": 3
+      },
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "fortress_3"
+      },
+      "legacy": {
+        "id": "011",
+        "type": "fortress_3",
+        "wikiUrl": "/wiki/fortress_3"
+      }
+    },
+    {
+      "id": "FORT-00004",
+      "category": "FORT",
+      "name": "Дурзал-Брок 4",
+      "description": "Крепость",
+      "location": {
+        "position": {
+          "x": 300,
+          "y": 7700
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {
+        "level": 4
+      },
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "fortress_4"
+      },
+      "legacy": {
+        "id": "012",
+        "type": "fortress_4",
+        "wikiUrl": "/wiki/fortress_4"
+      }
+    },
+    {
+      "id": "FORT-00005",
+      "category": "FORT",
+      "name": "Дурзал-Брок 5",
+      "description": "Крепость",
+      "location": {
+        "position": {
+          "x": 300,
+          "y": 7600
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {
+        "level": 5
+      },
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "fortress_5"
+      },
+      "legacy": {
+        "id": "013",
+        "type": "fortress_5",
+        "wikiUrl": "/wiki/fortress_5"
+      }
+    },
+    {
+      "id": "TRADE_CENTER-00001",
+      "category": "TRADE_CENTER",
+      "name": "Рыночек Саксена",
+      "description": "Ларечки эльфят",
+      "location": {
+        "position": {
+          "x": 200,
+          "y": 9400
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {
+        "level": 1
+      },
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "trade_1"
+      },
+      "legacy": {
+        "id": "004",
+        "type": "trade_1",
+        "wikiUrl": "/wiki/trade_1"
+      }
+    },
+    {
+      "id": "TRADE_CENTER-00002",
+      "category": "TRADE_CENTER",
+      "name": "Рынок Саксена",
+      "description": "Бизнес эльфят",
+      "location": {
+        "position": {
+          "x": 100,
+          "y": 9100
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {
+        "level": 2
+      },
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "trade_2"
+      },
+      "legacy": {
+        "id": "005",
+        "type": "trade_2",
+        "wikiUrl": "/wiki/trade_2"
+      }
+    },
+    {
+      "id": "TRADE_CENTER-00003",
+      "category": "TRADE_CENTER",
+      "name": "Биржа Саксена",
+      "description": "Депрессия эльфят",
+      "location": {
+        "position": {
+          "x": 200,
+          "y": 9000
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {
+        "level": 3
+      },
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "trade_3"
+      },
+      "legacy": {
+        "id": "006",
+        "type": "trade_3",
+        "wikiUrl": "/wiki/trade_3"
+      }
+    },
+    {
+      "id": "EVENT-00001",
+      "category": "EVENT",
+      "name": "Пираты",
+      "description": "Депрессия эльфят",
+      "location": {
+        "position": {
+          "x": 200,
+          "y": 9000
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {},
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "event"
+      },
+      "legacy": {
+        "id": "014",
+        "type": "event",
+        "wikiUrl": "/wiki/event"
+      }
+    },
+    {
+      "id": "REBELLION-00001",
+      "category": "REBELLION",
+      "name": "Дварфийское восстание",
+      "description": "Депрессия эльфят",
+      "location": {
+        "position": {
+          "x": 500,
+          "y": 8850
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {},
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "rebellion"
+      },
+      "legacy": {
+        "id": "015",
+        "type": "rebellion",
+        "wikiUrl": "/wiki/rebellion"
+      }
+    },
+    {
+      "id": "ANOMALY-00001",
+      "category": "ANOMALY",
+      "name": "Тля",
+      "description": "Депрессия эльфят",
+      "location": {
+        "position": {
+          "x": 2700,
+          "y": 8700
+        }
+      },
+      "roles": [],
+      "components": [],
+      "attributes": {},
+      "relations": [],
+      "history": [],
+      "status": "ACTIVE",
+      "presentation": {
+        "showOnMap": true,
+        "markerType": "anomaly"
+      },
+      "legacy": {
+        "id": "016",
+        "type": "anomaly",
+        "wikiUrl": "/wiki/anomaly"
+      }
+    }
+  ]
+}

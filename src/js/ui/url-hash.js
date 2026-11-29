@@ -4,7 +4,11 @@ const PREFIX = 'province=';
 function getProvinceSystem() {
     const system = window.provinceSystem;
 
-    if (!system?.registry || !system?.controller) {
+    if (
+    typeof system?.getProvince !== 'function' ||
+    typeof system?.selectProvince !== 'function' ||
+    typeof system?.clearSelection !== 'function'
+    ) {
         console.warn('[URL Hash] Новая система провинций ещё не готова.');
         return null;
     }

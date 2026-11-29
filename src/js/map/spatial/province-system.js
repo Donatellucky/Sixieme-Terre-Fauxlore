@@ -5,28 +5,25 @@ import { createProvinceRenderer } from './province-renderer.js';
 import { createProvinceController } from './province-controller.js';
 
 /**
- * Создаёт полноценную систему провинций Fauxlore.
+ * Создаёт систему провинций Fauxlore.
  *
- * Архитектура:
+ * Внешние модули взаимодействуют с системой
+ * только через возвращаемый публичный API.
  *
- * ProvinceSystem
- * ├── PackageLoader
- * ├── TileRegistry
- * ├── Renderer
- * └── Controller
+ * Внутри остаются:
+ * - PackageLoader — загрузка геометрии;
+ * - TileRegistry — пространственные данные;
+ * - Renderer — Leaflet и отрисовка;
+ * - Controller — выбор и события.
  */
-
 export async function createProvinceSystem({
     map,
     baseUrl = './src/data/provinces/geometry/',
     fetchImpl = fetch,
-
     style,
-
     onProvinceOpened = null,
     onProvinceClosed = null,
     onTileError = null,
-
     paneName = 'newProvincePane',
     paneZIndex = 420,
 } = {}) {
@@ -36,24 +33,21 @@ export async function createProvinceSystem({
         );
     }
 
-    // 1. Загрузчик геометрического пакета.
+    // Внутренние компоненты системы.
+
     const loader = createProvincePackageLoader({
         baseUrl,
         fetchImpl,
     });
 
-    // 2. Метаданные и пространственный реестр.
     const metadata = await loader.loadMetadata();
 
     const registry = await createProvinceTileRegistry({
         loader,
     });
 
-    // Контроллер создаётся после renderer.
-    // Поэтому временно используем переменную.
     let controller = null;
 
-    // 3. Рендерер геометрии.
     const renderer = createProvinceRenderer({
         map,
         loader,
@@ -65,59 +59,198 @@ export async function createProvinceSystem({
         paneZIndex,
 
         onTileError,
-        
+
         onProvinceClick(event) {
             controller?.handleProvinceClick(event);
         },
     });
 
-    // 4. Контроллер взаимодействия.
     controller = createProvinceController({
         map,
         renderer,
         registry,
-
         onProvinceOpened,
         onProvinceClosed,
     });
 
     let destroyed = false;
 
+    /**
+     * Создаёт безопасную копию записи провинции.
+     * Внешний код не получает ссылки на внутренние массивы.
+     */
+    function cloneProvince(province) {
+        if (!province) {
+            return null;
+        }
+
+        return {
+            ...province,
+            bbox: [...province.bbox],
+            tileIds: [...province.tileIds],
+        };
+    }
+
+    /**
+     * Проверяет, доступна ли система для операций.
+     */
+    function isAvailable() {
+        return !destroyed;
+    }
+
+    // Публичный API.
+
     return {
-        loader,
-        registry,
-        renderer,
-        controller,
-        metadata,
+        /**
+         * Выбрать провинцию.
+         *
+         * Асинхронная операция: может загружать
+         * дополнительные тайлы геометрии.
+         */
+        selectProvince(provinceId, options = {}) {
+            if (!isAvailable()) {
+                return Promise.resolve(false);
+            }
+
+            return controller.selectProvince(
+                provinceId,
+                options
+            );
+        },
 
         /**
-         * Удобный интерфейс системы.
+         * Снять текущее выделение.
          */
-        selectProvince: (...args) =>
-            controller.selectProvince(...args),
+        clearSelection(options = {}) {
+            if (!isAvailable()) {
+                return false;
+            }
 
-        clearSelection: (...args) =>
-            controller.clearSelection(...args),
+            return controller.clearSelection(options);
+        },
 
-        setVisible: (visible) =>
-            renderer.setVisible(visible),
+        /**
+         * Получить одну провинцию по постоянному ID.
+         */
+        getProvince(provinceId) {
+            if (!isAvailable()) {
+                return null;
+            }
 
-        refresh: () =>
-            renderer.refreshVisibleTiles(),
+            return cloneProvince(
+                registry.getProvince(provinceId)
+            );
+        },
 
-        getSelectedProvinceId: () =>
-            controller.getSelectedProvinceId(),
+        /**
+         * Получить список всех провинций.
+         */
+        getAllProvinces() {
+            if (!isAvailable()) {
+                return [];
+            }
 
+            return registry
+                .getAllProvinces()
+                .map(cloneProvince);
+        },
+
+        /**
+         * Получить ID провинций, bbox которых
+         * пересекают заданную область.
+         *
+         * bounds:
+         * [minX, minY, maxX, maxY]
+         *
+         * Координаты исходного изображения.
+         */
+        getProvinceIdsForBounds(bounds) {
+            if (!isAvailable()) {
+                return [];
+            }
+
+            return registry.getProvinceIdsForBounds(bounds);
+        },
+
+        /**
+         * Получить кандидатов по точке.
+         *
+         * Это проверка bbox, а не точное попадание
+         * внутрь геометрического полигона.
+         */
+        getProvinceIdsForPoint(x, y) {
+            if (!isAvailable()) {
+                return [];
+            }
+
+            return registry.getProvinceIdsForPoint(x, y);
+        },
+
+        /**
+         * Показать или скрыть геометрию провинций.
+         */
+        setVisible(visible) {
+            if (!isAvailable()) {
+                return false;
+            }
+
+            renderer.setVisible(visible);
+            return true;
+        },
+
+        /**
+         * Включить или отключить взаимодействие
+         * с полигонами провинций.
+         */
+        setInteractive(enabled) {
+            if (!isAvailable()) {
+                return false;
+            }
+
+            renderer.setInteractive(enabled);
+            return true;
+        },
+
+        /**
+         * Обновить тайлы видимой области карты.
+         */
+        refresh() {
+            if (!isAvailable()) {
+                return Promise.resolve([]);
+            }
+
+            return renderer.refreshVisibleTiles();
+        },
+
+        /**
+         * Получить ID выбранной провинции.
+         */
+        getSelectedProvinceId() {
+            if (!isAvailable()) {
+                return null;
+            }
+
+            return controller.getSelectedProvinceId();
+        },
+
+        /**
+         * Диагностическая статистика.
+         */
         getStats() {
             return {
                 loader: loader.getStats(),
                 registry: registry.getStats(),
                 renderer: renderer.getStats(),
-                selectedProvinceId:
-                    controller.getSelectedProvinceId(),
+                selectedProvinceId: isAvailable()
+                    ? controller.getSelectedProvinceId()
+                    : null,
+                destroyed,
             };
         },
 
+        /**
+         * Уничтожить систему.
+         */
         destroy() {
             if (destroyed) {
                 return;

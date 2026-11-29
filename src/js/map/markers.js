@@ -1,6 +1,6 @@
 // src/js/map/markers.js
 import { mapObjects } from "../data/objects.js";
-import { createMarker } from "./markerFactory.js";   // ← импорт фабрики
+import { createMarker } from "./markers/marker-factory.js";   // ← импорт фабрики
 
 function translateType(typeKey) {
     const types = {

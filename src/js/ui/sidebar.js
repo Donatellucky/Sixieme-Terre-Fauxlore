@@ -1,69 +1,79 @@
-import { mapObjects } from '../data/objects.js';
-import { showObjectInfo, translateType } from '../map/markers.js';
-import { getProvincesList, highlightProvinceById } from '../data/provinces.js';
-import { createMarker } from '../map/markerFactory.js';
+import { getProvincesList } from '../data/provinces.js';
 
-let markerGroups = {};
+// Активный renderer новой системы объектов.
+let objectMarkerRenderer = null;
 
-export function initMarkerGroups(map) {
-    const groups = {};
-    mapObjects.forEach(obj => {
-        if (!groups[obj.type]) groups[obj.type] = [];
-        groups[obj.type].push(obj);
-    });
 
-    for (const [type, objects] of Object.entries(groups)) {
-        const group = L.layerGroup();
-        objects.forEach(obj => {
-            const icon = createMarker(obj.type);
-            if (!icon) {
-                console.warn(`Иконка для ${obj.type} не найдена`);
-                return;
-            }
-            const marker = L.marker(obj.coords, { icon })
-                .on('click', () => showObjectInfo(obj));
-            marker.type = obj.type;
-            marker.addTo(group);
-        });
-        group.addTo(map);
-        markerGroups[type] = group;
-    }
-    return markerGroups;
-}
+// Названия категорий для фильтров.
+const CATEGORY_LABELS = {
+    CITY: 'Города',
+    FORT: 'Крепости',
+    PORT: 'Порты',
+    TRADE_CENTER: 'Торговые центры',
+    EVENT: 'События',
+    ANOMALY: 'Аномалии',
+    REBELLION: 'Восстания'
+};
 
-export function initSidebar(map) {
-    const container = document.getElementById('marker-filters');
-    // Инициализация маркеров (чекбоксы)
+
+/**
+ * Инициализирует фильтры маркеров
+ * на основании новой системы объектов.
+ */
+export function initSidebar(map, renderer = null) {
+    objectMarkerRenderer = renderer;
+
+    const container =
+        document.getElementById('marker-filters');
+
     if (!container) return;
 
-    // Уникальные типы маркеров
-    const types = [...new Set(mapObjects.map(obj => obj.type))];
-    types.forEach(type => {
+    container.innerHTML = '';
+
+    if (!objectMarkerRenderer) return;
+
+    const categories =
+        objectMarkerRenderer.getCategories();
+
+    categories.forEach(category => {
         const label = document.createElement('label');
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = true;
-        cb.addEventListener('change', (e) => {
-            const isVisible = e.target.checked;
-            if (markerGroups[type]) {
-        if (isVisible) {
-            markerGroups[type].addTo(map);
-        } else {
-            map.removeLayer(markerGroups[type]);
-        }
-    }
+
+        const checkbox =
+            document.createElement('input');
+
+        checkbox.type = 'checkbox';
+        checkbox.checked = true;
+
+        checkbox.addEventListener('change', event => {
+            objectMarkerRenderer.setCategoryVisible(
+                category,
+                event.target.checked
+            );
         });
-        label.appendChild(cb);
-        label.appendChild(document.createTextNode(translateType(type)));
+
+        label.appendChild(checkbox);
+
+        label.appendChild(
+            document.createTextNode(
+                CATEGORY_LABELS[category] || category
+            )
+        );
+
         container.appendChild(label);
     });
 }
 
-export function setMarkerVisibility(map, type, visible) {
-    if (markerGroups[type]) {
-        if (visible) markerGroups[type].addTo(map);
-        else markerGroups[type].remove();
-    }
+
+/**
+ * Программное управление видимостью категории.
+ */
+export function setMarkerVisibility(map, category, visible) {
+    if (!objectMarkerRenderer) return;
+
+    objectMarkerRenderer.setCategoryVisible(
+        category,
+        visible
+    );
 }
 
 // Глобальное хранилище активных фильтров
