@@ -1,12 +1,131 @@
+
+/* =========================================
+   FAUXLORE — DESIGN TOKENS
+   ========================================= */
+
 :root {
-    --color-bg: #0a0f1a;
-    --color-surface: #16202e;
-    --color-text: #e0e6f0;
-    --color-gold: #c9a45b;
-    --color-gold-light: #f1dcb7;
-    --color-blue: #2a4c7c;
-    --color-border: #2a3a4a;
+    /* -------------------------------------
+       Основная палитра
+       ------------------------------------- */
+
+    --faux-bg: #171715;
+    --faux-panel: #25231e;
+    --faux-panel-inner: #302c23;
+
+    --faux-gold: #c6a45e;
+    --faux-gold-light: #e5d7b6;
+    --faux-gold-muted: #77613b;
+
+    --faux-blue: #668b9c;
+    --faux-blue-muted: rgba(102, 139, 156, 0.18);
+
+    --faux-text: #e5d7b6;
+    --faux-text-muted: #aaa18e;
+    --faux-text-dim: #777164;
+
+    --faux-border: rgba(198, 164, 94, 0.35);
+    --faux-border-strong: rgba(198, 164, 94, 0.65);
+
+    /* Функциональные цвета */
+    --faux-success: #78936a;
+    --faux-warning: #c49a52;
+    --faux-danger: #a6534b;
+    --faux-info: #668b9c;
+
+    /* -------------------------------------
+       Шрифты
+       ------------------------------------- */
+
+    --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    --font-ui: 'Montserrat', Arial, sans-serif;
+    --font-reading: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: 'Consolas', 'Courier New', monospace;
+
+    /* -------------------------------------
+       Размеры текста
+       ------------------------------------- */
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-md: 1.125rem;
+    --font-size-lg: 1.375rem;
+    --font-size-xl: 1.75rem;
+    --font-size-display: clamp(2rem, 4vw, 3.5rem);
+
+    /* -------------------------------------
+       Интервалы
+       ------------------------------------- */
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+
+    /* -------------------------------------
+       Границы и скругления
+       ------------------------------------- */
+
+    --border-width: 1px;
+    --border-width-strong: 2px;
+
+    --radius-sm: 3px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+
+    /* -------------------------------------
+       Тени
+       ------------------------------------- */
+
+    --shadow-panel:
+        0 8px 24px rgba(0, 0, 0, 0.42);
+
+    --shadow-deep:
+        0 14px 36px rgba(0, 0, 0, 0.58);
+
+    --shadow-gold:
+        0 0 14px rgba(198, 164, 94, 0.12);
+
+    /* -------------------------------------
+       Анимации
+       ------------------------------------- */
+
+    --transition-fast: 120ms ease;
+    --transition-base: 180ms ease;
+    --transition-slow: 280ms ease;
+
+    /* -------------------------------------
+       Слои интерфейса
+       ------------------------------------- */
+
+    --z-map: 1;
+    --z-map-controls: 400;
+    --z-tools: 600;
+    --z-dropdown: 800;
+    --z-overlay: 1000;
+    --z-sidebar: 1100;
+    --z-modal: 2000;
+    --z-tooltip: 3000;
+
+    /* -------------------------------------
+       Совместимость со старым CSS
+       Не удалять до миграции компонентов
+       ------------------------------------- */
+
+    --color-bg: var(--faux-bg);
+    --color-surface: var(--faux-panel);
+    --color-text: var(--faux-text);
+
+    --color-gold: var(--faux-gold);
+    --color-gold-light: var(--faux-gold-light);
+
+    --color-blue: #526d82;
+    --color-border: var(--faux-border);
+
     --header-height: 100px;
     --footer-height: 60px;
-    --border-radius: 12px;
+    --border-radius: var(--radius-lg);
 }

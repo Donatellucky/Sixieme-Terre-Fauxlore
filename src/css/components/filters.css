@@ -1,29 +1,81 @@
+
+/* =========================================================
+   FAUXLORE — ФИЛЬТРЫ И КАТЕГОРИИ
+   ========================================================= */
+
 .filter-section label {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 6px 12px;
-    margin-bottom: 8px;
-    background: rgba(22, 32, 46, 0.5);
-    border: 1px solid rgba(201, 164, 91, 0.3);
-    border-radius: 20px;
-    transition: all 0.2s;
+
+    min-height: 36px;
+    box-sizing: border-box;
+
+    padding: 7px 9px;
+    margin: 3px 0;
+
+    color: var(--color-text);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.76rem;
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition:
+        background 0.16s ease,
+        border-color 0.16s ease;
+}
+
+.filter-section label:hover {
+    background: rgba(198, 164, 94, 0.08);
+    border-color: rgba(198, 164, 94, 0.2);
+}
+
+.filter-section input[type="checkbox"] {
+    flex: 0 0 17px;
+
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    accent-color: var(--color-gold);
     cursor: pointer;
 }
-.filter-section label:hover {
-    background: rgba(201, 164, 91, 0.2);
-    border-color: var(--color-gold);
-    transform: translateX(4px);
+
+.filter-section input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
 }
-.filter-section input[type="checkbox"] {
-    accent-color: var(--color-gold);
-    width: 18px;
-    height: 18px;
-}
+
 .filter-section:not(:last-of-type) {
-    border-bottom: 1px solid rgba(201, 164, 91, 0.4);
-    padding-bottom: 20px;
+    padding-bottom: 13px;
+    margin-bottom: 13px;
+
+    border-bottom: 1px solid rgba(198, 164, 94, 0.2);
 }
+
 .filter-section:last-of-type {
     border-bottom: none;
+}
+
+.filter-section h4 {
+    margin: 0 0 9px;
+    padding: 0 2px;
+
+    color: var(--color-gold);
+    font-family: var(--font-display, 'Cinzel', serif);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .filter-section label {
+        min-height: 42px;
+        font-size: 0.78rem;
+    }
 }

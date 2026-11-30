@@ -1,175 +1,243 @@
+
 /* =========================================================
-   ЕДИНАЯ ПАНЕЛЬ СУЩНОСТЕЙ
-   Province / Trade Zone / Trade Route / ...
+   FAUXLORE — ЕДИНАЯ КОНТЕКСТНАЯ ПАНЕЛЬ
+   Провинции / объекты / торговля / государства
    ========================================================= */
 
 .page-map .info-panel {
-    position: absolute;
+    --entity-panel-bg: #1b1a17;
+    --entity-panel-surface: #25231e;
+    --entity-panel-inner: #302c23;
+    --entity-panel-border: rgba(198, 164, 94, 0.35);
+    --entity-panel-muted: #aaa18e;
 
-    /*
-     * Панель начинается справа от левой
-     * группы инструментов.
-     */
-    top: 20px;
-    left: 90px;
+    position: fixed;
+    top: calc(var(--faux-site-header-height, 0px) + 18px);
+    right: 20px;
+    left: auto;
 
-    width: min(390px, calc(100vw - 110px));
-    max-height: calc(100vh - 40px);
+    display: none;
+
+    width: min(420px, calc(100vw - 120px));
+    max-height: calc(100dvh - var(--faux-site-header-height, 0px) - 36px);
 
     box-sizing: border-box;
+    overflow: hidden;
 
-    padding: 0;
+    background: var(--entity-panel-bg);
+    color: var(--color-text);
 
-    overflow-y: auto;
+    border: 1px solid var(--entity-panel-border);
+    border-radius: 12px;
 
-    background:
-        rgba(10, 15, 26, 0.97);
-
-    backdrop-filter:
-        blur(12px);
-
-    border:
-        1px solid var(--color-gold);
-
-    border-radius:
-        14px;
+    box-shadow:
+        0 16px 42px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
 
     z-index: 1100;
 
-    color:
-        var(--color-text);
-
-    box-shadow:
-        0 12px 35px rgba(0, 0, 0, 0.5);
+    flex-direction: column;
+    overscroll-behavior: contain;
 }
 
-
 /* =========================================================
-   HEADER
+   ЗАГОЛОВОК
    ========================================================= */
 
 .entity-panel-header {
-    display: flex;
+    position: relative;
+    z-index: 2;
 
-    justify-content: space-between;
+    display: flex;
     align-items: flex-start;
+    justify-content: space-between;
 
     gap: 16px;
+    padding: 20px 20px 16px;
 
-    padding: 18px 18px 14px;
+    background: var(--entity-panel-surface);
 
-    border-bottom:
-        1px solid
-        rgba(201, 164, 91, 0.55);
+    border-bottom: 1px solid var(--entity-panel-border);
 }
 
 .entity-panel-heading {
     min-width: 0;
+    flex: 1;
 }
 
 .entity-panel-type {
     display: block;
 
-    margin-bottom: 4px;
+    margin-bottom: 7px;
 
-    font-family:
-        'Montserrat',
-        sans-serif;
-
-    font-size: 0.7rem;
-
+    color: var(--color-gold);
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.68rem;
     font-weight: 600;
-
-    letter-spacing: 0.14em;
-
+    letter-spacing: 0.15em;
+    line-height: 1.4;
     text-transform: uppercase;
-
-    color:
-        var(--color-gold);
-
-    opacity: 0.8;
 }
 
 .entity-panel-title {
     margin: 0;
 
-    font-family:
-        'Cinzel',
-        serif;
-
+    color: var(--color-gold-light, #d6b875);
+    font-family: var(--font-display, 'Cinzel', serif);
     font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.25;
 
-    line-height: 1.2;
-
-    color:
-        var(--color-gold);
+    overflow-wrap: anywhere;
 }
 
 .entity-panel-subtitle {
     display: block;
 
-    margin-top: 5px;
+    margin-top: 7px;
 
-    font-family:
-        'Montserrat',
-        sans-serif;
+    color: var(--entity-panel-muted);
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.75rem;
+    line-height: 1.5;
 
-    font-size: 0.78rem;
-
-    opacity: 0.55;
+    overflow-wrap: anywhere;
 }
 
 .entity-panel-close {
-    flex-shrink: 0;
-
     display: flex;
-
+    flex: 0 0 38px;
     align-items: center;
     justify-content: center;
 
-    width: 34px;
-    height: 34px;
-
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
     padding: 0;
 
-    background: transparent;
+    color: var(--color-gold);
+    background: rgba(198, 164, 94, 0.06);
 
-    border: 1px solid
-        rgba(201, 164, 91, 0.35);
-
-    border-radius: 8px;
-
-    color:
-        var(--color-gold);
+    border: 1px solid var(--entity-panel-border);
+    border-radius: 7px;
 
     cursor: pointer;
 
     transition:
-        background 0.2s ease,
-        transform 0.2s ease,
-        border-color 0.2s ease;
+        background 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
 }
 
 .entity-panel-close:hover {
-    background:
-        rgba(201, 164, 91, 0.15);
-
-    border-color:
-        var(--color-gold);
-
-    transform:
-        scale(1.05);
+    color: var(--color-text);
+    background: rgba(198, 164, 94, 0.16);
+    border-color: var(--color-gold);
 }
 
+.entity-panel-close:active {
+    background: rgba(198, 164, 94, 0.23);
+}
+
+.entity-panel-close .material-icons {
+    font-size: 21px;
+}
 
 /* =========================================================
-   CONTENT
+   ПРОКРУЧИВАЕМОЕ СОДЕРЖИМОЕ
    ========================================================= */
 
 .entity-panel-content {
-    padding: 18px;
+    max-height: calc(100dvh - var(--faux-site-header-height, 0px) - 150px);
+    min-height: 0;
+    padding: 18px 20px 22px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
+.entity-panel-content::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* =========================================================
+   ВКЛАДКИ
+   ========================================================= */
+
+.entity-tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 5px;
+
+    margin: -3px 0 18px;
+    padding: 0 0 9px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    border-bottom: 1px solid var(--entity-panel-border);
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.entity-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.entity-tab {
+    position: relative;
+    flex: 0 0 auto;
+
+    min-height: 38px;
+    padding: 8px 12px;
+
+    color: var(--entity-panel-muted);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        color 0.18s ease,
+        background 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.entity-tab:hover {
+    color: var(--color-text);
+    background: rgba(198, 164, 94, 0.07);
+}
+
+.entity-tab.is-active {
+    color: var(--color-gold-light, #d6b875);
+    background: rgba(198, 164, 94, 0.11);
+    border-color: rgba(198, 164, 94, 0.3);
+}
+
+.entity-tab:focus-visible,
+.entity-panel-close:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+}
+
+.entity-tab-content[hidden] {
+    display: none;
+}
 
 /* =========================================================
    МЕТРИКИ
@@ -177,66 +245,54 @@
 
 .entity-metrics {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
 
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 10px;
-
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .entity-metric {
-    padding: 12px;
+    min-width: 0;
+    padding: 13px 14px;
 
-    background:
-        rgba(255, 255, 255, 0.035);
+    background: var(--entity-panel-inner);
 
-    border:
-        1px solid
-        rgba(201, 164, 91, 0.18);
-
-    border-radius: 10px;
+    border: 1px solid rgba(198, 164, 94, 0.17);
+    border-radius: 7px;
 }
 
 .entity-metric-label {
     display: block;
 
-    margin-bottom: 6px;
+    margin-bottom: 7px;
 
-    font-family:
-        'Montserrat',
-        sans-serif;
-
-    font-size: 0.7rem;
-
+    color: var(--entity-panel-muted);
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
     text-transform: uppercase;
-
-    letter-spacing: 0.05em;
-
-    opacity: 0.55;
 }
 
 .entity-metric-value {
     display: block;
 
-    font-family:
-        'Cinzel',
-        serif;
+    color: var(--color-gold-light, #d6b875);
+    font-family: var(--font-display, 'Cinzel', serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.3;
 
-    font-size: 1.15rem;
-
-    color:
-        var(--color-gold-light);
+    overflow-wrap: anywhere;
 }
 
-
 /* =========================================================
-   СЕКЦИИ
+   ИНФОРМАЦИОННЫЕ СЕКЦИИ
    ========================================================= */
 
 .entity-section {
-    margin-top: 18px;
+    margin-top: 21px;
 }
 
 .entity-section:first-child {
@@ -244,24 +300,23 @@
 }
 
 .entity-section-title {
-    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
 
-    font-family:
-        'Cinzel',
-        serif;
+    margin: 0 0 11px;
+    padding-bottom: 8px;
 
-    font-size: 0.95rem;
+    color: var(--color-gold);
+    font-family: var(--font-display, 'Cinzel', serif);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.045em;
+    line-height: 1.4;
+    text-transform: uppercase;
 
-    color:
-        var(--color-gold);
-
-    text-transform:
-        uppercase;
-
-    letter-spacing:
-        0.06em;
+    border-bottom: 1px solid rgba(198, 164, 94, 0.2);
 }
-
 
 /* =========================================================
    СТРОКИ ДАННЫХ
@@ -269,26 +324,19 @@
 
 .entity-data-list {
     display: flex;
-
     flex-direction: column;
-
-    gap: 7px;
+    gap: 0;
 }
 
 .entity-data-row {
     display: flex;
-
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
 
-    gap: 12px;
+    gap: 14px;
+    padding: 9px 2px;
 
-    padding:
-        7px 0;
-
-    border-bottom:
-        1px solid
-        rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(229, 215, 182, 0.075);
 }
 
 .entity-data-row:last-child {
@@ -296,138 +344,119 @@
 }
 
 .entity-data-label {
-    font-size: 0.82rem;
+    flex: 1;
+    min-width: 0;
 
-    opacity: 0.65;
+    color: var(--entity-panel-muted);
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.76rem;
+    line-height: 1.5;
 }
 
 .entity-data-value {
-    font-size: 0.84rem;
-
-    font-weight: 600;
-
-    color:
-        var(--color-text);
-}
-
-
-/* =========================================================
-   МОНОСПЕЙС
-   Для ID / координат / чисел
-   ========================================================= */
-
-.entity-mono {
-    font-family:
-        'Courier New',
-        monospace;
-}
-
-
-/* =========================================================
-   АДАПТАЦИЯ
-   ========================================================= */
-
-@media (max-width: 700px) {
-
-    .page-map .info-panel {
-        top: auto;
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-
-        width: auto;
-        max-height: 60vh;
-
-        border-radius: 14px;
-    }
-
-    .entity-metrics {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 430px) {
-
-    .entity-metrics {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* =========================================================
-   ВКЛАДКИ КАРТОЧКИ СУЩНОСТИ
-   ========================================================= */
-
-.entity-tabs {
-    display: flex;
-    gap: 5px;
-
-    margin: -4px 0 16px;
-    padding-bottom: 8px;
-
-    overflow-x: auto;
-
-    border-bottom: 1px solid
-        rgba(201, 164, 91, 0.25);
-}
-
-.entity-tab {
-    flex: 0 0 auto;
-
-    padding: 8px 10px;
-
-    background: transparent;
-
-    border: 1px solid transparent;
-    border-radius: 6px;
+    flex: 0 1 auto;
+    min-width: 0;
 
     color: var(--color-text);
-
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.72rem;
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.78rem;
     font-weight: 600;
+    line-height: 1.5;
+    text-align: right;
 
-    cursor: pointer;
-    opacity: 0.65;
-
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease,
-        opacity 0.2s ease;
+    overflow-wrap: anywhere;
 }
 
-.entity-tab:hover {
-    opacity: 1;
-    background: rgba(201, 164, 91, 0.08);
+.entity-mono {
+    font-family: var(--font-mono, 'Courier New', monospace);
+    font-size: 0.78rem;
 }
 
-.entity-tab.is-active {
-    opacity: 1;
+/* =========================================================
+   ОПИСАНИЯ И ПУСТЫЕ СОСТОЯНИЯ
+   ========================================================= */
 
-    color: var(--color-gold-light);
+.entity-description {
+    margin: 0;
 
-    background: rgba(201, 164, 91, 0.12);
-
-    border-color:
-        rgba(201, 164, 91, 0.4);
-}
-
-.entity-tab-content[hidden] {
-    display: none;
+    color: var(--color-text);
+    font-family: var(--font-reading, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.05rem;
+    line-height: 1.65;
 }
 
 .entity-empty {
     margin: 8px 0;
+    padding: 12px;
 
-    font-size: 0.82rem;
-    line-height: 1.5;
+    color: var(--entity-panel-muted);
+    background: rgba(255, 255, 255, 0.025);
 
-    opacity: 0.55;
+    border: 1px dashed rgba(198, 164, 94, 0.2);
+    border-radius: 6px;
+
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.76rem;
+    line-height: 1.55;
 }
 
-.entity-description {
-    font-size: 0.85rem;
-    line-height: 1.6;
+/* =========================================================
+   АДАПТИВНОСТЬ
+   ========================================================= */
 
-    opacity: 0.85;
+@media (max-width: 700px) {
+    .page-map .info-panel {
+        top: auto;
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 10px;
+
+        width: auto;
+        max-width: none;
+        max-height: 72dvh;
+
+        border-radius: 12px;
+    }
+
+    .entity-panel-header {
+        padding: 16px 16px 13px;
+    }
+
+    .entity-panel-content {
+    max-height: calc(72dvh - 100px);
+}
+
+    .entity-panel-title {
+        font-size: 1.2rem;
+    }
+
+    .entity-tab {
+        min-height: 42px;
+        padding-inline: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .entity-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .entity-panel-header {
+        gap: 10px;
+    }
+
+    .entity-panel-title {
+        font-size: 1.08rem;
+    }
+
+    .entity-data-row {
+        gap: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .entity-tab,
+    .entity-panel-close {
+        transition: none;
+    }
 }

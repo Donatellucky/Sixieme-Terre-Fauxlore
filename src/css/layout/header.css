@@ -1,7 +1,59 @@
-header {
-    padding: 2rem;
-    background: linear-gradient(135deg, var(--color-surface), #1a2737);
-    border-bottom: 3px solid var(--color-gold);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+
+/* =========================================
+   FAUXLORE — MAIN HEADER
+   ========================================= */
+
+.page-index > header {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 76px;
+    padding: 1.25rem 2rem;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(37, 35, 30, 0.98),
+            rgba(23, 23, 21, 0.96)
+        );
+
+    border-bottom: 1px solid var(--faux-border);
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.3);
+
     text-align: center;
+}
+
+.page-index .site-subtitle {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    color: var(--faux-gold);
+}
+
+/* -----------------------------------------
+   Мобильная версия
+   ----------------------------------------- */
+
+@media (max-width: 600px) {
+    .page-index > header {
+        min-height: 60px;
+        padding:
+            1rem
+            max(1rem, env(safe-area-inset-left));
+    }
+
+    .page-index .site-subtitle {
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+    }
 }

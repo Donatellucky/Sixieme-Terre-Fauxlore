@@ -1,12 +1,67 @@
+
+/* =========================================
+   FAUXLORE — PAGE FOUNDATION
+   ========================================= */
+
+html,
 body {
-    background-color: var(--color-bg);
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+}
+
+body {
     min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--faux-bg);
+    color: var(--faux-text);
+
+    overflow-x: hidden;
+}
+
+/* -----------------------------------------
+   Главная страница
+   ----------------------------------------- */
+
+body.page-index {
+    min-height: 100vh;
+    min-height: 100dvh;
+
     display: flex;
     flex-direction: column;
 }
+
+/* -----------------------------------------
+   Страница карты
+   ----------------------------------------- */
+
 body.page-map {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    min-height: 0;
+
+    display: block;
+
     margin: 0;
     padding: 0;
-    overflow-y: auto;
-    display: block; /* ← переопределяем flex для страницы карты */
+
+    overflow: hidden;
+
+    overscroll-behavior: none;
+    touch-action: pan-x pan-y;
+}
+
+/* Защита от горизонтального переполнения */
+.page-index,
+.page-map {
+    max-width: 100%;
 }

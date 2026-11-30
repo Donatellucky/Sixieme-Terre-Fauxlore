@@ -1,8 +1,32 @@
+/* =========================================
+   FAUXLORE — MAP OBJECT MARKERS
+   ========================================= */
+
 .fauxlore-marker {
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6)) sepia(0.1);
-    transition: all 0.2s;
+    filter:
+        drop-shadow(0 2px 4px rgba(0, 0, 0, 0.72))
+        drop-shadow(0 0 1px rgba(198, 164, 94, 0.22));
+
+    transition: filter 180ms ease;
 }
+
+/* Подсветка при наведении */
 .fauxlore-marker:hover {
-    filter: drop-shadow(0 4px 8px rgba(201, 164, 91, 0.6)) sepia(0);
-    transform: scale(1.05);
+    filter:
+        drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8))
+        drop-shadow(0 0 4px rgba(198, 164, 94, 0.55));
+}
+
+/* Доступность: клавиатурный фокус */
+.fauxlore-marker:focus-visible {
+    filter:
+        drop-shadow(0 2px 5px rgba(0, 0, 0, 0.8))
+        drop-shadow(0 0 5px rgba(198, 164, 94, 0.75));
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fauxlore-marker {
+        transition: none;
+    }
 }

@@ -1,6 +1,122 @@
-body {
-    font-family: 'Montserrat', sans-serif;
+
+/* =========================================
+   FAUXLORE — TYPOGRAPHY
+   ========================================= */
+
+html {
     font-size: 16px;
+}
+
+body {
+    font-family: var(--font-ui);
+    font-size: var(--font-size-base);
+    font-weight: 400;
     line-height: 1.6;
-    color: var(--color-text);
+
+    color: var(--faux-text);
+    background-color: var(--faux-bg);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Заголовки */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--faux-gold-light);
+}
+
+h1 {
+    font-size: var(--font-size-display);
+}
+
+h2 {
+    font-size: var(--font-size-xl);
+}
+
+h3 {
+    font-size: var(--font-size-lg);
+}
+
+h4 {
+    font-size: var(--font-size-md);
+}
+
+h5,
+h6 {
+    font-size: var(--font-size-base);
+}
+
+/* Обычный текст */
+p {
+    line-height: inherit;
+}
+
+small {
+    font-size: var(--font-size-sm);
+    color: var(--faux-text-muted);
+}
+
+strong,
+b {
+    font-weight: 600;
+}
+
+/* Вспомогательные цвета */
+.text-muted {
+    color: var(--faux-text-muted);
+}
+
+.text-dim {
+    color: var(--faux-text-dim);
+}
+
+.text-gold {
+    color: var(--faux-gold);
+}
+
+/* Текстовые роли */
+.text-reading {
+    font-family: var(--font-reading);
+    font-size: 1.1rem;
+    line-height: 1.65;
+}
+
+.text-mono,
+.entity-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.numeric,
+.entity-metric-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Выделение */
+::selection {
+    color: var(--faux-bg);
+    background: var(--faux-gold);
+}
+
+/* Мобильная типографика */
+@media (max-width: 600px) {
+    html {
+        font-size: 15px;
+    }
+
+    h1 {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
 }

@@ -1,0 +1,70 @@
+
+/* =========================================
+   FAUXLORE — GOTHIC VISUAL LANGUAGE
+   ========================================= */
+
+/* Основная поверхность */
+.faux-surface {
+    background: var(--faux-panel);
+    border: var(--border-width) solid var(--faux-border);
+    box-shadow: var(--shadow-panel);
+}
+
+/* Внутренняя поверхность */
+.faux-surface-inner {
+    background: var(--faux-panel-inner);
+    border: var(--border-width) solid rgba(198, 164, 94, 0.18);
+}
+
+/* Металлическое обрамление */
+.faux-frame {
+    position: relative;
+    border: var(--border-width) solid var(--faux-border);
+}
+
+.faux-frame::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(198, 164, 94, 0.12);
+    pointer-events: none;
+}
+
+/* Золотой разделитель */
+.faux-divider {
+    height: 1px;
+    border: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--faux-gold-muted),
+        var(--faux-gold),
+        var(--faux-gold-muted),
+        transparent
+    );
+}
+
+/* Заголовок в историческом стиле */
+.faux-heading {
+    font-family: var(--font-display);
+    color: var(--faux-gold-light);
+    letter-spacing: 0.045em;
+}
+
+/* Компактная техническая подпись */
+.faux-caption {
+    color: var(--faux-text-muted);
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.035em;
+}
+
+/* Единое поведение прокрутки */
+.faux-scroll {
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.faux-scroll::-webkit-scrollbar {
+    display: none;
+}

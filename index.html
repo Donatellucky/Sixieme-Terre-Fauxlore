@@ -1,43 +1,752 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Sixieme Terre</title>
-        <link rel="stylesheet" href="src/css/main.css">
-        <link rel="icon" href="src/assets/avatarka_faux.png" type="image/png">
-      
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-</head>
-    <body class="page-index">
-        <header>
-            <p class="site-subtitle">Fauxlore Interactive</p>
-        </header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <section class="hero">
-            <div class="hero-content">
-                <h1>Sixieme Terre</h1>
-                <p class="hero-subtitle">Velum Mundi Fauxlore</p>
-                <p class="hero-description">
-                    Добро пожаловать в интерактивный атлас Шестой Земли,<br>
-                    Исследуй просторы, открывай ресурсы, следи за историей.
+    <title>Sixième Terre — Fauxlore Interactive</title>
+    <meta
+        name="description"
+        content="Sixième Terre — интерактивный мир Fauxlore. Исследуйте географию, государства, историю и события Шестой Земли."
+    >
+    <meta name="theme-color" content="#171715">
+
+    <link rel="icon" href="src/assets/avatarka_faux.png" type="image/png">
+    <link rel="stylesheet" href="src/css/main.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body class="page-index">
+
+    <!-- Главная навигация -->
+    <header class="home-nav">
+        <a class="home-brand" href="index.html" aria-label="Sixième Terre — главная">
+            <span class="home-brand__symbol">✦</span>
+            <span class="home-brand__text">
+                <strong>Sixième Terre</strong>
+                <small>Fauxlore Interactive</small>
+            </span>
+        </a>
+
+        <button
+            class="home-nav__toggle"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="home-navigation"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="home-nav__menu" id="home-navigation" aria-label="Основная навигация">
+            <a class="is-active" href="index.html" data-search-title="Главная">Главная</a>
+            <a href="map.html" data-search-title="Карта мира">Карта</a>
+            <a href="countries.html" data-future-route data-search-title="Государства">Государства</a>
+            <a href="wiki.html" data-future-route data-search-title="Энциклопедия Wiki">Энциклопедия</a>
+            <a href="stats.html" data-future-route data-search-title="Статистика мира">Статистика</a>
+            <a class="home-nav__admin" href="admin.html" data-future-route data-search-title="Администрирование">Управление</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Титульная часть -->
+        <section class="home-hero" id="top">
+
+            <div class="home-hero__art" aria-hidden="true">
+                <div class="home-hero__glow"></div>
+                <div class="home-hero__contours"></div>
+                <div class="home-hero__horizon"></div>
+                <div class="home-hero__ornament">✦</div>
+            </div>
+
+            <div class="home-hero__content">
+                <p class="home-eyebrow">
+                    <span></span>
+                    FAUXLORE INTERACTIVE WORLD
+                    <span></span>
                 </p>
-                <p class="hero-description">
-                    Sixieme Terre - проект, основанный...
+
+                <h1>Sixième <em>Terre</em></h1>
+
+                <p class="home-hero__subtitle">
+                    Velum Mundi Fauxlore
                 </p>
-                <div class="hero-links">
-                    <a href="https://vk.com/alternative.fauxlore" target="_blank" class="vk-link">Наша группа</a>
+
+                <div class="home-hero__divider">
+                    <span></span>
+                    <i>✦</i>
+                    <span></span>
                 </div>
 
-                <a href="map.html" class="enter-map-btn">Открыть карту</a>
+                <p class="home-hero__description">
+                    Шестая Земля — мир государств, народов и цивилизаций,
+                    где география становится историей, а история создаётся
+                    действиями его обитателей.
+                </p>
+
+                <div class="home-hero__actions">
+                    <a class="home-button home-button--primary" href="map.html">
+                        <span class="home-button__icon">⌖</span>
+                        Исследовать мир
+                    </a>
+
+                    <a
+                        class="home-button home-button--secondary"
+                        href="wiki.html"
+                        data-future-route
+                    >
+                        Энциклопедия
+                        <span class="home-button__arrow">↗</span>
+                    </a>
+                </div>
+
+                <a class="home-hero__scroll" href="#explore">
+                    <span>Исследовать Fauxlore</span>
+                    <span class="home-hero__scroll-line"></span>
+                </a>
+            </div>
+
+            <div class="home-hero__side-note" aria-hidden="true">
+                <span>THE SIXTH WORLD</span>
+                <span>1452 — ∞</span>
             </div>
         </section>
 
-        <footer>
-            <p>Fauxlore Project © 2026</p>
-        </footer>
-    </body>
+
+        <!-- Быстрый поиск -->
+        <section class="home-search-section" aria-label="Поиск по Fauxlore">
+            <div class="home-container">
+                <div class="home-search">
+                    <span class="home-search__icon" aria-hidden="true">⌕</span>
+
+                    <input
+                        id="home-search-input"
+                        type="search"
+                        placeholder="Найти государство, провинцию, событие или материал..."
+                        autocomplete="off"
+                        aria-label="Поиск по Fauxlore"
+                    >
+
+                    <span class="home-search__hint">ПОИСК ПО МИРУ</span>
+
+                    <div
+                        class="home-search__results"
+                        id="home-search-results"
+                        aria-live="polite"
+                    ></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Основные разделы -->
+        <section class="home-section home-explore" id="explore">
+            <div class="home-container">
+
+                <div class="home-section__heading">
+                    <div>
+                        <p class="home-kicker">DISCOVER THE WORLD</p>
+                        <h2>Исследуйте <em>Fauxlore</em></h2>
+                    </div>
+
+                    <p class="home-section__intro">
+                        Пространство, история и устройство мира
+                        собраны в единой интерактивной системе.
+                    </p>
+                </div>
+
+                <div class="home-explore__grid">
+
+                    <a class="explore-card explore-card--map" href="map.html" data-search-title="Интерактивная карта">
+                        <div class="explore-card__visual">
+                            <span class="explore-card__symbol">⌖</span>
+                            <span class="explore-card__number">01</span>
+                        </div>
+                        <div class="explore-card__body">
+                            <p class="home-kicker">GEOGRAPHY & TERRITORIES</p>
+                            <h3>Карта мира</h3>
+                            <p>
+                                Провинции, география, торговля, ресурсы
+                                и политическое устройство Шестой Земли.
+                            </p>
+                            <span class="explore-card__link">Открыть карту <i>↗</i></span>
+                        </div>
+                    </a>
+
+                    <a
+                        class="explore-card explore-card--wiki"
+                        href="wiki.html"
+                        data-future-route
+                        data-search-title="Энциклопедия Wiki"
+                    >
+                        <div class="explore-card__visual">
+                            <span class="explore-card__symbol">✧</span>
+                            <span class="explore-card__number">02</span>
+                        </div>
+                        <div class="explore-card__body">
+                            <p class="home-kicker">KNOWLEDGE & HISTORY</p>
+                            <h3>Энциклопедия</h3>
+                            <p>
+                                Народы, культура, история, география,
+                                персонажи и устройство мира.
+                            </p>
+                            <span class="explore-card__link">Открыть энциклопедию <i>↗</i></span>
+                        </div>
+                    </a>
+
+                    <a
+                        class="explore-card explore-card--countries"
+                        href="countries.html"
+                        data-future-route
+                        data-search-title="Государства и страны"
+                    >
+                        <div class="explore-card__visual">
+                            <span class="explore-card__symbol">♜</span>
+                            <span class="explore-card__number">03</span>
+                        </div>
+                        <div class="explore-card__body">
+                            <p class="home-kicker">POLITICS & CIVILIZATION</p>
+                            <h3>Государства</h3>
+                            <p>
+                                Страны, правители, политические системы,
+                                экономика и развитие держав.
+                            </p>
+                            <span class="explore-card__link">Изучить государства <i>↗</i></span>
+                        </div>
+                    </a>
+
+                    <a
+                        class="explore-card explore-card--chronicle"
+                        href="chronicle.html"
+                        data-future-route
+                        data-search-title="Хроника событий"
+                    >
+                        <div class="explore-card__visual">
+                            <span class="explore-card__symbol">❧</span>
+                            <span class="explore-card__number">04</span>
+                        </div>
+                        <div class="explore-card__body">
+                            <p class="home-kicker">WORLD CHRONICLE</p>
+                            <h3>Хроника</h3>
+                            <p>
+                                Летопись мира: решения, события, реформы,
+                                открытия и действия участников.
+                            </p>
+                            <span class="explore-card__link">Читать хронику <i>↗</i></span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Состояние мира -->
+        <section class="home-section home-world" id="world-overview">
+            <div class="home-container">
+
+                <div class="home-section__heading">
+                    <div>
+                        <p class="home-kicker">THE WORLD AT A GLANCE</p>
+                        <h2>Мир в <em>цифрах</em></h2>
+                    </div>
+
+                    <p class="home-section__intro">
+                        Общая картина мира и его развитие.
+                        Показатели будут обновляться из игровых данных.
+                    </p>
+                </div>
+
+                <div class="home-world__layout">
+
+                    <div class="home-world__map">
+                        <div class="home-world__map-art" aria-hidden="true">
+                            <span class="map-art__ring map-art__ring--one"></span>
+                            <span class="map-art__ring map-art__ring--two"></span>
+                            <span class="map-art__cross">✦</span>
+                            <span class="map-art__label map-art__label--north">N</span>
+                            <span class="map-art__label map-art__label--south">S</span>
+                        </div>
+
+                        <div class="home-world__map-caption">
+                            <span>ATLAS OF THE SIXTH WORLD</span>
+                            <strong>География Шестой Земли</strong>
+                        </div>
+                    </div>
+
+                    <div class="home-world__stats">
+
+                        <article class="world-stat world-stat--large">
+                            <span class="world-stat__label">ГЕОМЕТРИЯ АТЛАСА</span>
+                            <strong>6 692</strong>
+                            <span class="world-stat__description">
+                                Постоянных идентификаторов провинций
+                            </span>
+                            <div class="world-stat__bar">
+                                <span style="width: 100%"></span>
+                            </div>
+                        </article>
+
+                        <article class="world-stat">
+                            <span class="world-stat__label">ГОСУДАРСТВА</span>
+                            <strong>—</strong>
+                            <span class="world-stat__description">Игровые данные подключаются</span>
+                        </article>
+
+                        <article class="world-stat">
+                            <span class="world-stat__label">МАТЕРИАЛЫ WIKI</span>
+                            <strong>—</strong>
+                            <span class="world-stat__description">Энциклопедия готовится</span>
+                        </article>
+
+                        <article class="world-stat">
+                            <span class="world-stat__label">ЗАПИСИ ХРОНИКИ</span>
+                            <strong>—</strong>
+                            <span class="world-stat__description">Журнал событий готовится</span>
+                        </article>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Хроника -->
+        <section class="home-section home-chronicle" id="chronicle">
+            <div class="home-container">
+
+                <div class="home-section__heading">
+                    <div>
+                        <p class="home-kicker">ANNALS OF THE SIXTH WORLD</p>
+                        <h2>Хроника <em>мира</em></h2>
+                    </div>
+
+                    <a
+                        class="home-text-link"
+                        href="chronicle.html"
+                        data-future-route
+                    >
+                        Вся хроника <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="home-chronicle__intro">
+                    <div class="home-chronicle__ornament">❧</div>
+                    <p>
+                        История мира складывается из множества действий.
+                        От великих реформ до небольших решений —
+                        каждое из них оставляет след в летописи.
+                    </p>
+                    <span class="home-demo-label">ДЕМОНСТРАЦИЯ БУДУЩЕГО ИНТЕРФЕЙСА</span>
+                </div>
+
+                <div class="home-chronicle__filters" role="group" aria-label="Фильтр хроники">
+                    <button class="is-active" type="button" data-chronicle-filter="all">Все события</button>
+                    <button type="button" data-chronicle-filter="politics">Политика</button>
+                    <button type="button" data-chronicle-filter="economy">Экономика</button>
+                    <button type="button" data-chronicle-filter="military">Военное дело</button>
+                    <button type="button" data-chronicle-filter="society">Общество</button>
+                    <button type="button" data-chronicle-filter="world">События мира</button>
+                </div>
+
+                <div class="home-chronicle__list" id="home-chronicle-list">
+
+                    <article class="chronicle-entry chronicle-entry--featured" data-chronicle-category="politics">
+                        <div class="chronicle-entry__date">
+                            <span>1452</span>
+                            <small>ПРИМЕР</small>
+                        </div>
+
+                        <div class="chronicle-entry__content">
+                            <div class="chronicle-entry__meta">
+                                <span class="chronicle-tag chronicle-tag--politics">Политика</span>
+                                <span>Государственное управление</span>
+                            </div>
+                            <h3>Реформа государственного устройства</h3>
+                            <p>
+                                Демонстрационная запись. Здесь будет отображаться
+                                описание политического решения, его участники
+                                и последствия для государства.
+                            </p>
+                            <a href="chronicle.html" data-future-route>Подробнее <span>↗</span></a>
+                        </div>
+
+                        <div class="chronicle-entry__seal" aria-hidden="true">♜</div>
+                    </article>
+
+                    <article class="chronicle-entry" data-chronicle-category="economy">
+                        <div class="chronicle-entry__date">
+                            <span>1452</span>
+                            <small>ПРИМЕР</small>
+                        </div>
+
+                        <div class="chronicle-entry__content">
+                            <div class="chronicle-entry__meta">
+                                <span class="chronicle-tag chronicle-tag--economy">Экономика</span>
+                                <span>Торговля и производство</span>
+                            </div>
+                            <h3>Изменения торговых связей</h3>
+                            <p>
+                                Пример записи об изменении торгового маршрута,
+                                появлении нового рынка или производственной цепочки.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="chronicle-entry" data-chronicle-category="society">
+                        <div class="chronicle-entry__date">
+                            <span>1452</span>
+                            <small>ПРИМЕР</small>
+                        </div>
+
+                        <div class="chronicle-entry__content">
+                            <div class="chronicle-entry__meta">
+                                <span class="chronicle-tag chronicle-tag--society">Общество</span>
+                                <span>Население и культура</span>
+                            </div>
+                            <h3>Изменения в жизни населения</h3>
+                            <p>
+                                Пример записи о демографических изменениях,
+                                общественных отношениях или культурном событии.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p class="home-chronicle__notice">
+                    Все записи выше — демонстрационные примеры оформления.
+                    Они не являются реальными событиями игрового мира.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- Избранное -->
+        <section class="home-section home-featured" id="featured">
+            <div class="home-container">
+
+                <div class="home-section__heading">
+                    <div>
+                        <p class="home-kicker">SELECTED STORIES</p>
+                        <h2>Избранное <em>Fauxlore</em></h2>
+                    </div>
+
+                    <p class="home-section__intro">
+                        Важнейшие события, материалы и сюжеты,
+                        которые формируют историю мира.
+                    </p>
+                </div>
+
+                <div class="home-featured__grid">
+                    <article class="featured-story featured-story--main">
+                        <div class="featured-story__visual featured-story__visual--history">
+                            <span>✦</span>
+                        </div>
+                        <div class="featured-story__body">
+                            <p class="home-kicker">HISTORY OF THE WORLD</p>
+                            <h3>История Шестой Земли</h3>
+                            <p>
+                                Ключевые эпохи, поворотные моменты
+                                и исторические процессы.
+                            </p>
+                            <a href="wiki.html" data-future-route>Открыть материал ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="featured-story">
+                        <div class="featured-story__visual featured-story__visual--politics">
+                            <span>♜</span>
+                        </div>
+                        <div class="featured-story__body">
+                            <p class="home-kicker">POLITICAL WORLD</p>
+                            <h3>Политическая карта</h3>
+                            <p>Государства и их место в истории.</p>
+                            <a href="countries.html" data-future-route>Подробнее ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="featured-story">
+                        <div class="featured-story__visual featured-story__visual--knowledge">
+                            <span>❧</span>
+                        </div>
+                        <div class="featured-story__body">
+                            <p class="home-kicker">WORLD KNOWLEDGE</p>
+                            <h3>Знания и культура</h3>
+                            <p>Народы, традиции и устройство мира.</p>
+                            <a href="wiki.html" data-future-route>Подробнее ↗</a>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="home-muted-note">
+                    Подборка будет формироваться редакторами проекта
+                    и обновляться по мере наполнения энциклопедии.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- Обновления проекта и состояние -->
+        <section class="home-section home-project" id="project">
+            <div class="home-container">
+
+                <div class="home-section__heading">
+                    <div>
+                        <p class="home-kicker">PROJECT DEVELOPMENT</p>
+                        <h2>Развитие <em>проекта</em></h2>
+                    </div>
+                </div>
+
+                <div class="home-project__grid">
+
+                    <div class="home-project__updates">
+                        <div class="home-block-heading">
+                            <h3>Новости и обновления</h3>
+                            <span>PROJECT LOG</span>
+                        </div>
+
+                        <article class="project-update">
+                            <span class="project-update__marker"></span>
+                            <div>
+                                <time datetime="2026-11">Ноябрь 2026</time>
+                                <h4>Развитие интерфейса Fauxlore</h4>
+                                <p>
+                                    Переработка визуальной системы сайта,
+                                    карточек и навигации.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="project-update">
+                            <span class="project-update__marker"></span>
+                            <div>
+                                <time datetime="2026-11">Ноябрь 2026</time>
+                                <h4>Развитие пространственной системы</h4>
+                                <p>
+                                    Работа с геометрией провинций
+                                    и системой географических объектов.
+                                </p>
+                            </div>
+                        </article>
+
+                        <a class="home-text-link" href="#community">
+                            Следить за развитием <span>↗</span>
+                        </a>
+                    </div>
+
+                    <div class="home-project__status">
+                        <div class="home-block-heading">
+                            <h3>Состояние проекта</h3>
+                            <span>DEVELOPMENT STATUS</span>
+                        </div>
+
+                        <div class="project-status">
+                            <div class="project-status__top">
+                                <span class="project-status__dot project-status__dot--active"></span>
+                                <strong>Интерактивная карта</strong>
+                                <small>Работает</small>
+                            </div>
+                            <div class="project-status__line">
+                                <span style="width: 100%"></span>
+                            </div>
+                        </div>
+
+                        <div class="project-status">
+                            <div class="project-status__top">
+                                <span class="project-status__dot project-status__dot--progress"></span>
+                                <strong>Объектная система</strong>
+                                <small>Разработка</small>
+                            </div>
+                            <div class="project-status__line">
+                                <span style="width: 55%"></span>
+                            </div>
+                        </div>
+
+                        <div class="project-status">
+                            <div class="project-status__top">
+                                <span class="project-status__dot project-status__dot--planned"></span>
+                                <strong>Энциклопедия</strong>
+                                <small>Планируется</small>
+                            </div>
+                            <div class="project-status__line">
+                                <span style="width: 12%"></span>
+                            </div>
+                        </div>
+
+                        <div class="project-status">
+                            <div class="project-status__top">
+                                <span class="project-status__dot project-status__dot--planned"></span>
+                                <strong>Хроника событий</strong>
+                                <small>Планируется</small>
+                            </div>
+                            <div class="project-status__line">
+                                <span style="width: 8%"></span>
+                            </div>
+                        </div>
+
+                        <p class="home-project__status-note">
+                            Состояние отображает этапы разработки,
+                            а не процент готовности всего проекта.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- О проекте и руководство -->
+        <section class="home-section home-about" id="about">
+            <div class="home-container">
+
+                <div class="home-about__intro">
+                    <p class="home-kicker">ABOUT SIXIÈME TERRE</p>
+                    <h2>Мир, который <em>создаётся историей</em></h2>
+
+                    <p>
+                        Fauxlore — интерактивный проект, объединяющий
+                        географию, государства, экономику, историю и
+                        коллективное творчество участников.
+                    </p>
+
+                    <p>
+                        Это не просто карта вымышленного мира.
+                        Это пространство, в котором действия участников
+                        формируют политические процессы, торговые связи,
+                        развитие территорий и историческую память.
+                    </p>
+                </div>
+
+                <div class="home-about__cards">
+
+                    <a class="about-card" href="#how-to">
+                        <span class="about-card__number">01</span>
+                        <span class="about-card__icon">⌖</span>
+                        <h3>Как пользоваться</h3>
+                        <p>Краткое руководство по навигации и возможностям проекта.</p>
+                        <span class="about-card__arrow">↗</span>
+                    </a>
+
+                    <a class="about-card" href="#community">
+                        <span class="about-card__number">02</span>
+                        <span class="about-card__icon">✧</span>
+                        <h3>Сообщество</h3>
+                        <p>Участники, обсуждения и совместное развитие мира.</p>
+                        <span class="about-card__arrow">↗</span>
+                    </a>
+
+                    <a class="about-card" href="#project">
+                        <span class="about-card__number">03</span>
+                        <span class="about-card__icon">⚒</span>
+                        <h3>Разработка</h3>
+                        <p>Этапы создания сайта и новые возможности Fauxlore.</p>
+                        <span class="about-card__arrow">↗</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Руководство -->
+        <section class="home-section home-guide" id="how-to">
+            <div class="home-container home-guide__inner">
+                <div>
+                    <p class="home-kicker">YOUR JOURNEY BEGINS HERE</p>
+                    <h2>С чего начать <em>исследование?</em></h2>
+                    <p>
+                        Откройте карту, найдите интересующую территорию,
+                        изучите её историю и связанные с ней материалы.
+                    </p>
+                </div>
+
+                <a class="home-button home-button--primary" href="map.html">
+                    Перейти к карте <span>↗</span>
+                </a>
+            </div>
+        </section>
+
+
+        <!-- Сообщество -->
+        <section class="home-section home-community" id="community">
+            <div class="home-container">
+                <div class="home-community__content">
+                    <p class="home-kicker">JOIN THE WORLD</p>
+                    <h2>История создаётся <em>вместе</em></h2>
+                    <p>
+                        Fauxlore развивается благодаря участникам,
+                        их решениям, идеям и совместному творчеству.
+                    </p>
+
+                    <div class="home-community__links">
+                        <a
+                            href="https://vk.com/alternative.fauxlore"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="home-button home-button--primary"
+                        >
+                            Сообщество ВКонтакте ↗
+                        </a>
+
+                        <span class="home-community__future">
+                            Discord — в перспективе
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Подвал -->
+    <footer class="home-footer">
+        <div class="home-container">
+
+            <div class="home-footer__main">
+                <div class="home-footer__brand">
+                    <span class="home-footer__symbol">✦</span>
+                    <div>
+                        <strong>Sixième Terre</strong>
+                        <small>Fauxlore Interactive</small>
+                    </div>
+                </div>
+
+                <p>
+                    Интерактивный мир, создаваемый его историей.
+                </p>
+
+                <div class="home-footer__links">
+                    <a href="index.html">Главная</a>
+                    <a href="map.html">Карта</a>
+                    <a href="wiki.html" data-future-route>Энциклопедия</a>
+                    <a href="https://vk.com/alternative.fauxlore" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                </div>
+            </div>
+
+            <div class="home-footer__bottom">
+                <span>Fauxlore Project © <span id="home-current-year">2026</span></span>
+                <span>Velum Mundi Fauxlore</span>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <div class="home-toast" id="home-toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="src/js/pages/home.js"></script>
+
+</body>
 </html>

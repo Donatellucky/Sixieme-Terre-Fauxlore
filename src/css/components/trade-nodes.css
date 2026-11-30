@@ -1,20 +1,108 @@
-.trade-node-icon-wrapper { background: transparent; border: 0; }
-.trade-node-icon {
-    display: flex; width: 28px; height: 28px; align-items: center; justify-content: center;
-    border: 1px solid var(--trade-node-color, #d8b56a); border-radius: 50%;
-    background: rgba(16, 19, 27, 0.94); color: var(--trade-node-color, #d8b56a);
-    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.65); font-size: 17px; line-height: 1;
-    transition: transform 120ms ease, box-shadow 120ms ease;
+/* =========================================
+   FAUXLORE — TRADE NETWORK NODES
+   ========================================= */
+
+/* Контейнер Leaflet DivIcon */
+.trade-node-icon-wrapper {
+    background: transparent;
+    border: 0;
 }
+
+/* Основной круг узла */
+.trade-node-icon {
+    display: flex;
+    width: 28px;
+    height: 28px;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--trade-node-color, #C6A45E);
+    border-radius: 50%;
+
+    background: rgba(23, 23, 21, 0.96);
+    color: var(--trade-node-color, #C6A45E);
+
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.72),
+        inset 0 0 5px rgba(198, 164, 94, 0.08);
+
+    font-size: 17px;
+    line-height: 1;
+
+    transition:
+        transform 140ms ease,
+        border-color 140ms ease,
+        box-shadow 140ms ease,
+        background-color 140ms ease;
+}
+
+/* Наведение и фокус */
 .trade-node-icon-wrapper:hover .trade-node-icon,
 .trade-node-icon-wrapper:focus .trade-node-icon {
     transform: scale(1.14);
-    box-shadow: 0 0 0 3px rgba(216, 181, 106, 0.2), 0 2px 8px rgba(0, 0, 0, 0.7);
+
+    border-color: #E5D7B6;
+
+    background: rgba(37, 35, 30, 0.98);
+
+    box-shadow:
+        0 0 0 3px rgba(198, 164, 94, 0.16),
+        0 3px 9px rgba(0, 0, 0, 0.78);
 }
+
+/* Клавиатурная доступность */
+.trade-node-icon-wrapper:focus-visible {
+    outline: none;
+}
+
+.trade-node-icon-wrapper:focus-visible .trade-node-icon {
+    box-shadow:
+        0 0 0 3px rgba(198, 164, 94, 0.3),
+        0 3px 9px rgba(0, 0, 0, 0.78);
+}
+
+/* Подсказка торгового узла */
 .trade-node-tooltip {
-    border: 1px solid rgba(216, 181, 106, 0.55); border-radius: 4px;
-    background: rgba(16, 19, 27, 0.96); color: #f0e7d6;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-    font-family: 'Montserrat', sans-serif; font-size: 11px;
+    max-width: 240px;
+
+    border: 1px solid rgba(198, 164, 94, 0.55);
+    border-radius: 3px;
+
+    background: rgba(23, 23, 21, 0.97);
+    color: #E5D7B6;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.55);
+
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.45;
 }
-.trade-node-placeholder { margin-top: 12px; color: #9ca3af; font-size: 0.82rem; line-height: 1.45; }
+
+/* Заглушка при отсутствии данных */
+.trade-node-placeholder {
+    margin-top: 12px;
+
+    color: #AAA18E;
+
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+/* Мобильные устройства */
+@media (max-width: 700px) {
+    .trade-node-tooltip {
+        max-width: 200px;
+        font-size: 11px;
+    }
+}
+
+/* Системное ограничение анимации */
+@media (prefers-reduced-motion: reduce) {
+    .trade-node-icon {
+        transition: none;
+    }
+}
