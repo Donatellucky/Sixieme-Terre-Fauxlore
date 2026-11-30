@@ -8,12 +8,19 @@ export default function initFauxloreMap() {
         crs: L.CRS.Simple,
         minZoom: -2,
         maxZoom: 1.5,
-        zoomControl: true,
+
+        // Отключаем встроенный контрол,
+        // чтобы не создавать второй экземпляр.
+        zoomControl: false,
+
         maxBounds: WORLD_BOUNDS,
         maxBoundsViscosity: 1.0,
     });
 
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    // Единственный контрол масштабирования.
+    L.control.zoom({
+        position: 'bottomright'
+    }).addTo(map);
 
     map.fitBounds(WORLD_BOUNDS);
 

@@ -388,3 +388,45 @@
         transform: none;
     }
 }
+
+
+/* =========================================================
+   MAP MODES — ПРАВОЕ РАСПОЛОЖЕНИЕ
+   ========================================================= */
+
+.map-modes-panel {
+    top: calc(var(--map-topbar-height, 68px) + 18px);
+    right: 20px;
+    bottom: auto;
+    left: auto;
+
+    width: min(900px, calc(100vw - 120px));
+    max-width: calc(100vw - 120px);
+    max-height: calc(100dvh - var(--map-topbar-height, 68px) - 36px);
+
+    transform: none;
+}
+
+@media (max-width: 850px) {
+    .map-modes-panel {
+        right: 12px;
+        width: min(680px, calc(100vw - 100px));
+        max-width: calc(100vw - 100px);
+    }
+}
+
+@media (max-width: 760px) {
+    .map-modes-panel {
+        top: auto;
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 10px;
+
+        width: auto;
+        max-width: none;
+        max-height: 76dvh;
+
+        padding: 15px;
+        transform: none;
+    }
+}

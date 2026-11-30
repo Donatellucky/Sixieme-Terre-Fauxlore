@@ -5,8 +5,7 @@ import {
 } from "./ui/map-mode-control.js";
 
 import {
-    initSidebar,
-    initFilters
+    initSidebar
 } from "./ui/sidebar.js";
 
 import {
@@ -14,8 +13,7 @@ import {
 } from './map/spatial/province-system.js';
 
 import {
-    loadProvinces,
-    getProvincesList
+    loadProvinces
 } from "./data/provinces.js";
 
 import {
@@ -87,45 +85,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 3. НОВАЯ СИСТЕМА ОБЪЕКТОВ
     // =========================================
 
+    
+
     let objectMarkerRenderer = null;
+    let objectRegistry = null;
 
     try {
-        // 3.1. Загружаем данные объектов.
         const objects = await loadObjects();
 
-        // 3.2. Создаём реестр.
-        const objectRegistry =
-            createObjectRegistry(objects);
+        objectRegistry = createObjectRegistry(objects);
 
-        // 3.3. Создаём renderer маркеров.
-        objectMarkerRenderer =
-            createObjectMarkerRenderer({
-                map,
+        objectMarkerRenderer = createObjectMarkerRenderer({
+            map,
+            registry: objectRegistry,
 
-                registry: objectRegistry,
+            onObjectClick: (object, marker, event) => {
+                window.dispatchEvent(
+                    new CustomEvent('object:selected', {
+                        detail: {
+                            objectId: object.id,
+                            object,
+                            marker,
+                            event
+                        }
+                    })
+                );
+            }
+        });
 
-                // Пока передаём событие выбора объекта.
-                // В следующем этапе его будет обрабатывать
-                // система карточек сущностей.
-                onObjectClick: (object, marker, event) => {
-                    window.dispatchEvent(
-                        new CustomEvent('object:selected', {
-                            detail: {
-                                objectId: object.id,
-                                object,
-                                marker,
-                                event
-                            }
-                        })
-                    );
-                }
-            });
-
-        // Сохраняем доступ для других модулей.
         window.objectRegistry = objectRegistry;
-
-        window.objectMarkerRenderer =
-            objectMarkerRenderer;
+        window.objectMarkerRenderer = objectMarkerRenderer;
 
         console.log(
             'Новая система объектов запущена',
@@ -139,12 +128,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         );
     }
 
-        // Подключаем карточки географических объектов.
-        const entityCardRenderer = initEntityCardRenderer(objectRegistry);
+    // Подключаем карточки только при успешном создании реестра.
+    if (objectRegistry) {
+        const entityCardRenderer =
+            initEntityCardRenderer(objectRegistry);
 
-        // Оставляем доступ к открытию карточки по ID
-        // для других модулей и будущей Wiki.
         window.openEntityCard = entityCardRenderer.open;
+    }
+
 
     // 3.4. Подключаем фильтры новой системы.
     initSidebar(map, objectMarkerRenderer);
@@ -222,13 +213,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     applyProvinceHash(map);
 
     initHashListener(map);
-
-    const provinceFeatures =
-        getProvincesList();
-
-    if (typeof initFilters === 'function') {
-        initFilters(provinceFeatures);
-    }
 
 
     // =========================================

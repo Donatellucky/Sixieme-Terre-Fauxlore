@@ -179,3 +179,206 @@
         transition: none;
     }
 }
+
+/* =========================================================
+   FAUXLORE — МОБИЛЬНАЯ НАВИГАЦИЯ
+   ========================================================= */
+
+.sidebar {
+    position: fixed;
+    top: var(--map-topbar-height, 68px);
+    left: 0;
+    z-index: 1240;
+
+    display: flex;
+    flex-direction: column;
+
+    width: min(340px, calc(100vw - 28px));
+    height: calc(100dvh - var(--map-topbar-height, 68px));
+    box-sizing: border-box;
+
+    color: var(--faux-text);
+    background: rgba(23, 23, 21, 0.98);
+
+    border-right: 1px solid rgba(198, 164, 94, 0.4);
+    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.4);
+
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+
+    overflow: hidden;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+/* Заголовок */
+
+.sidebar-header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-height: 56px;
+    padding: 8px 14px;
+    box-sizing: border-box;
+
+    background: #25231e;
+    border-bottom: 1px solid rgba(198, 164, 94, 0.32);
+}
+
+.sidebar-header h3 {
+    margin: 0;
+
+    color: var(--faux-gold);
+    font-family: var(--font-display, 'Cinzel', serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Кнопка закрытия */
+
+.sidebar-close {
+    display: flex;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    color: var(--faux-gold);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.sidebar-close:hover {
+    color: var(--faux-text);
+    background: rgba(198, 164, 94, 0.12);
+    border-color: rgba(198, 164, 94, 0.3);
+}
+
+.sidebar-close .material-icons {
+    font-size: 22px;
+}
+
+/* Содержимое */
+
+.sidebar-content {
+    flex: 1 1 auto;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 12px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sidebar-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Сетка навигации */
+
+.sidebar-footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+}
+
+/* Последняя ссылка занимает всю строку */
+
+.sidebar-footer .sidebar-link:last-child {
+    grid-column: 1 / -1;
+}
+
+/* Ссылки */
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+
+    color: var(--faux-text);
+    background: rgba(48, 44, 35, 0.48);
+
+    border: 1px solid rgba(198, 164, 94, 0.16);
+    border-radius: 6px;
+
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.76rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition:
+        color 0.18s ease,
+        background 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link:focus-visible {
+    color: var(--faux-gold-light);
+    background: rgba(198, 164, 94, 0.1);
+    border-color: rgba(198, 164, 94, 0.4);
+}
+
+.sidebar-link:focus-visible,
+.sidebar-close:focus-visible {
+    outline: 2px solid var(--faux-gold);
+    outline-offset: 2px;
+}
+
+/* Очень узкие экраны */
+
+@media (max-width: 380px) {
+    .sidebar {
+        width: min(310px, calc(100vw - 20px));
+    }
+
+    .sidebar-content {
+        padding: 9px;
+    }
+
+    .sidebar-footer {
+        gap: 6px;
+    }
+
+    .sidebar-link {
+        min-height: 43px;
+        padding: 8px 9px;
+        font-size: 0.7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar {
+        transition: none;
+    }
+}

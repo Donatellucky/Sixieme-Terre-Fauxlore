@@ -5,23 +5,24 @@
 
 .left-tools {
     position: fixed;
-    top: calc(var(--faux-site-header-height, 0px) + 22px);
+    top: calc(var(--map-topbar-height, 68px) + 18px);
     left: 16px;
     z-index: 1100;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 
-    padding: 9px;
+    padding: 8px;
 
-    background: rgba(23, 23, 21, 0.94);
-    border: 1px solid rgba(198, 164, 94, 0.3);
-    border-radius: 10px;
+    background: rgba(23, 23, 21, 0.95);
+    border: 1px solid rgba(198, 164, 94, 0.32);
+    border-radius: 9px;
 
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .left-tool-btn {
@@ -29,15 +30,15 @@
     align-items: center;
     justify-content: center;
 
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     padding: 0;
 
-    color: var(--color-gold);
+    color: var(--faux-gold);
     background: transparent;
 
     border: 1px solid transparent;
-    border-radius: 7px;
+    border-radius: 6px;
 
     cursor: pointer;
 
@@ -52,7 +53,7 @@
 }
 
 .left-tool-btn:hover {
-    color: var(--color-text);
+    color: var(--faux-gold-light);
     background: rgba(198, 164, 94, 0.12);
     border-color: rgba(198, 164, 94, 0.3);
 }
@@ -61,91 +62,187 @@
     background: rgba(198, 164, 94, 0.2);
 }
 
-.left-tool-btn:focus-visible,
-.open-province-btn:focus-visible {
-    outline: 2px solid var(--color-gold);
+.left-tool-btn:focus-visible {
+    outline: 2px solid var(--faux-gold);
     outline-offset: 3px;
 }
-
-/* Активные инструменты */
 
 .left-tool-btn.active,
 .left-tool-btn.active-coords,
 .left-tool-btn[aria-expanded="true"] {
-    color: var(--color-gold-light);
+    color: var(--faux-gold-light);
     background: rgba(198, 164, 94, 0.16);
     border-color: rgba(198, 164, 94, 0.55);
     box-shadow: inset 0 0 12px rgba(198, 164, 94, 0.06);
 }
 
-/* Кнопка списка провинций */
+/* Разделители групп */
 
-.open-province-btn {
+.left-tools-divider {
+    width: 25px;
+    height: 1px;
+    margin: 3px 0;
+
+    background: rgba(198, 164, 94, 0.3);
+}
+
+/* Полноэкранный режим — отдельно внизу слева */
+
+.left-tools .fullscreen-map-btn {
     position: fixed;
-    top: calc(var(--faux-site-header-height, 0px) + 20px);
-    right: 20px;
-    z-index: 1090;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    top: auto;
+    right: auto;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 16px;
+    z-index: 1100;
 
     width: 46px;
     height: 46px;
-    padding: 0;
 
-    color: var(--color-gold);
-    background: rgba(23, 23, 21, 0.94);
+    color: var(--faux-gold);
+    background: rgba(23, 23, 21, 0.95);
 
-    border: 1px solid rgba(198, 164, 94, 0.5);
+    border: 1px solid rgba(198, 164, 94, 0.42);
     border-radius: 8px;
 
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(10px);
-
-    cursor: pointer;
-
-    transition:
-        color 0.18s ease,
-        background 0.18s ease,
-        border-color 0.18s ease;
+    -webkit-backdrop-filter: blur(10px);
 }
 
-.open-province-btn .material-icons {
-    font-size: 23px;
+.left-tools .fullscreen-map-btn:hover {
+    color: var(--faux-gold-light);
+    background: rgba(48, 44, 35, 0.98);
+    border-color: var(--faux-gold);
 }
 
-.open-province-btn:hover {
-    color: var(--color-text);
-    background: rgba(48, 44, 35, 0.97);
-    border-color: var(--color-gold);
-}
-
-@media (max-width: 700px) {
+@media (max-width: 760px) {
     .left-tools {
-        top: calc(var(--faux-site-header-height, 0px) + 12px);
+        top: calc(var(--map-topbar-height, 58px) + 10px);
         left: 8px;
+
         gap: 5px;
         padding: 6px;
         border-radius: 8px;
     }
 
     .left-tool-btn {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
     }
 
-    .open-province-btn {
-        top: calc(var(--faux-site-header-height, 0px) + 12px);
-        right: 10px;
+    .left-tools .fullscreen-map-btn {
+        bottom: max(12px, env(safe-area-inset-bottom));
+        left: 10px;
+
         width: 42px;
         height: 42px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .left-tool-btn,
-    .open-province-btn {
+    .left-tool-btn {
         transition: none;
+    }
+}
+
+
+/* Полноэкранный режим — отдельная кнопка в левом нижнем углу */
+
+#fullscreen-btn {
+    position: fixed;
+    z-index: 1200;
+
+    left: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    color: var(--faux-gold);
+    background: rgba(23, 23, 21, 0.95);
+
+    border: 1px solid rgba(198, 164, 94, 0.42);
+    border-radius: 8px;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    cursor: pointer;
+}
+
+#fullscreen-btn:hover {
+    color: var(--faux-gold-light);
+    background: rgba(48, 44, 35, 0.98);
+    border-color: var(--faux-gold);
+}
+
+#fullscreen-btn .material-icons {
+    font-size: 22px;
+}
+
+@media (max-width: 760px) {
+    #fullscreen-btn {
+        left: 8px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        width: 42px;
+        height: 42px;
+    }
+}
+
+
+/* Полноэкранный режим — самостоятельная кнопка */
+
+.fullscreen-map-btn {
+    position: fixed;
+    z-index: 1200;
+
+    left: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    color: var(--color-gold);
+    background: rgba(23, 23, 21, 0.96);
+
+    border: 1px solid rgba(198, 164, 94, 0.42);
+    border-radius: 8px;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    cursor: pointer;
+}
+
+.fullscreen-map-btn:hover {
+    color: var(--color-gold-light);
+    background: rgba(48, 44, 35, 0.98);
+    border-color: var(--color-gold);
+}
+
+.fullscreen-map-btn .material-icons {
+    font-size: 22px;
+}
+
+@media (max-width: 760px) {
+    .fullscreen-map-btn {
+        left: 8px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+
+        width: 42px;
+        height: 42px;
     }
 }

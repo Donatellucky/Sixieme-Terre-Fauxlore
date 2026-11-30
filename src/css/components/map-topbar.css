@@ -1,0 +1,516 @@
+
+/* =========================================================
+   FAUXLORE — MAP TOPBAR
+   ========================================================= */
+
+:root {
+    --map-topbar-height: 68px;
+    --map-topbar-divider: rgba(198, 164, 94, 0.32);
+}
+
+/* Верхняя панель */
+
+.map-topbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1250;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(10px, 1.2vw, 20px);
+
+    width: 100%;
+    min-width: 0;
+    height: var(--map-topbar-height);
+    padding: 0 clamp(14px, 1.8vw, 26px);
+    box-sizing: border-box;
+
+    color: var(--faux-text);
+    background: rgba(23, 23, 21, 0.97);
+    border-bottom: 1px solid rgba(198, 164, 94, 0.42);
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Бренд */
+
+.map-brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 9px;
+
+    min-width: 0;
+
+    color: var(--faux-gold-light);
+    text-decoration: none;
+    white-space: nowrap;
+
+    font-family: var(--font-display, 'Cinzel', serif);
+    font-size: clamp(0.9rem, 1.15vw, 1.08rem);
+    font-weight: 700;
+    letter-spacing: 0.035em;
+}
+
+.map-brand .material-icons {
+    color: var(--faux-gold);
+    font-size: 25px;
+}
+
+.map-brand:hover {
+    color: #fff0cf;
+}
+
+/* Навигация сайта */
+
+.map-site-navigation {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 3px;
+
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.map-site-navigation a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+    padding: 0 clamp(7px, 0.8vw, 11px);
+    box-sizing: border-box;
+
+    color: var(--faux-text-muted);
+    text-decoration: none;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: clamp(0.65rem, 0.72vw, 0.75rem);
+    font-weight: 500;
+
+    transition:
+        color 0.18s ease,
+        background 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.map-site-navigation a:hover,
+.map-site-navigation a.active {
+    color: var(--faux-gold-light);
+    background: rgba(198, 164, 94, 0.09);
+    border-color: rgba(198, 164, 94, 0.25);
+}
+
+/* Инструменты карты */
+
+.map-topbar-tools {
+    position: relative;
+
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-width: 0;
+    height: 100%;
+    padding-left: clamp(12px, 1.5vw, 22px);
+}
+
+/* Внутренняя группа кнопок.
+   В HTML обе кнопки находятся именно внутри неё. */
+
+.map-topbar-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+/* Разделитель перед инструментами карты */
+
+.map-topbar-tools::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+
+    width: 1px;
+    height: 30px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--map-topbar-divider),
+        transparent
+    );
+
+    transform: translateY(-50%);
+}
+
+/* Общий вид кнопок верхней панели */
+
+.map-topbar-btn,
+.map-topbar-tools .map-modes-toggle,
+.map-topbar-tools .open-province-btn {
+    position: static;
+
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: auto;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 11px;
+    box-sizing: border-box;
+
+    color: var(--faux-gold);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+    box-shadow: none;
+
+    font-family: var(--font-ui, 'Montserrat', sans-serif);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        color 0.18s ease,
+        background 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.map-topbar-btn .material-icons,
+.map-topbar-tools .material-icons {
+    flex: 0 0 auto;
+    font-size: 21px;
+}
+
+.map-topbar-btn:hover:not(:disabled),
+.map-topbar-tools .map-modes-toggle:hover,
+.map-topbar-tools .open-province-btn:hover,
+.map-topbar-btn[aria-expanded="true"],
+.map-topbar-tools .map-modes-toggle[aria-expanded="true"] {
+    color: var(--faux-gold-light);
+    background: rgba(198, 164, 94, 0.12);
+    border-color: rgba(198, 164, 94, 0.35);
+}
+
+.map-topbar-btn:focus-visible,
+.map-topbar-tools .map-modes-toggle:focus-visible,
+.map-topbar-tools .open-province-btn:focus-visible {
+    outline: 2px solid var(--faux-gold);
+    outline-offset: 2px;
+}
+
+.map-topbar-btn:disabled {
+    color: var(--faux-text-dim);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.map-topbar-label {
+    line-height: 1;
+}
+
+/* Список провинций: отменяем старое fixed-позиционирование */
+
+.map-topbar-tools .open-province-btn {
+    top: auto;
+    right: auto;
+    z-index: auto;
+
+    color: var(--faux-gold);
+    background: transparent;
+    border-color: transparent;
+}
+
+/* Правая группа: статистика и настройки */
+
+.map-topbar-extra {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 5px;
+
+    min-width: 0;
+    margin-left: auto;
+    padding-left: 16px;
+
+    border-left: 1px solid var(--map-topbar-divider);
+}
+
+.map-topbar-extra > * + * {
+    margin-left: 5px;
+    padding-left: 10px;
+    border-left: 1px solid var(--map-topbar-divider);
+}
+
+.map-topbar-future {
+    min-width: 42px;
+}
+
+/* Кнопка мобильного меню */
+
+.map-mobile-menu {
+    display: none;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    padding: 0;
+
+    color: var(--faux-gold);
+    background: transparent;
+    border: 1px solid var(--faux-border);
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.map-mobile-menu .material-icons {
+    font-size: 24px;
+}
+
+/* Левая панель инструментов */
+
+.left-tools {
+    top: calc(var(--map-topbar-height) + 18px);
+    left: 16px;
+}
+
+/* Обычные панели инструментов */
+
+.tool-panel:not(.map-modes-panel) {
+    top: calc(var(--map-topbar-height) + 18px);
+    left: 82px;
+
+    max-height: calc(100dvh - var(--map-topbar-height) - 36px);
+    transform: none;
+}
+
+/* Панель режимов: располагается под верхней панелью */
+
+.map-modes-panel {
+    top: calc(var(--map-topbar-height) + 16px);
+    left: 50%;
+    right: auto;
+
+    width: min(1000px, calc(100vw - 110px));
+    max-height: calc(100dvh - var(--map-topbar-height) - 32px);
+
+    transform: translateX(-50%);
+}
+
+.map-modes-panel.open {
+    display: block;
+}
+
+/* =========================================================
+   ПЛАНШЕТЫ И УЗКИЕ НОУТБУКИ
+   ========================================================= */
+
+@media (max-width: 1150px) {
+    .map-topbar {
+        gap: 8px;
+        padding-inline: 12px;
+    }
+
+    .map-brand {
+        gap: 6px;
+        font-size: 0.88rem;
+    }
+
+    .map-site-navigation {
+        gap: 1px;
+    }
+
+    .map-site-navigation a {
+        padding-inline: 6px;
+        font-size: 0.64rem;
+    }
+
+    .map-topbar-tools {
+        padding-left: 11px;
+    }
+
+    .map-topbar-group {
+        gap: 2px;
+    }
+
+    .map-topbar-btn,
+    .map-topbar-tools .map-modes-toggle,
+    .map-topbar-tools .open-province-btn {
+        gap: 5px;
+        padding-inline: 8px;
+        font-size: 0.65rem;
+    }
+
+    .map-topbar-extra {
+        gap: 2px;
+        padding-left: 10px;
+    }
+}
+
+/* На этой ширине навигация переходит в боковое меню.
+   Не скрываем её без доступной альтернативы. */
+
+@media (max-width: 920px) {
+    .map-site-navigation {
+        display: none;
+    }
+
+    .map-mobile-menu {
+        display: inline-flex;
+    }
+
+    .map-topbar-tools {
+        margin-left: auto;
+    }
+
+    .map-topbar-extra {
+        margin-left: 0;
+    }
+}
+
+/* =========================================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+   ========================================================= */
+
+@media (max-width: 760px) {
+    :root {
+        --map-topbar-height: 58px;
+    }
+
+    .map-topbar {
+        gap: 7px;
+        justify-content: space-between;
+        padding-inline: 9px;
+    }
+
+    .map-brand {
+        gap: 5px;
+        font-size: 0.76rem;
+    }
+
+    .map-brand .material-icons {
+        font-size: 21px;
+    }
+
+    .map-topbar-tools {
+        flex: 0 0 auto;
+        margin-left: auto;
+        padding-left: 0;
+    }
+
+    .map-topbar-tools::before {
+        display: none;
+    }
+
+    .map-topbar-group {
+        gap: 3px;
+    }
+
+    .map-topbar-extra {
+        display: none;
+    }
+
+    .map-topbar-label {
+        display: none;
+    }
+
+    .map-topbar-btn,
+    .map-topbar-tools .map-modes-toggle,
+    .map-topbar-tools .open-province-btn {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+
+    .map-mobile-menu {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .left-tools {
+        top: calc(var(--map-topbar-height) + 10px);
+        left: 8px;
+    }
+
+    .tool-panel:not(.map-modes-panel) {
+        top: auto;
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 62px;
+
+        width: auto;
+        max-width: none;
+        max-height: 58dvh;
+    }
+
+    .map-modes-panel {
+        top: auto;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 10px;
+
+        width: calc(100vw - 20px);
+        max-height: 76dvh;
+
+        transform: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .map-brand {
+        font-size: 0.68rem;
+    }
+
+    .map-brand .material-icons {
+        font-size: 19px;
+    }
+
+    .map-topbar {
+        gap: 4px;
+        padding-inline: 6px;
+    }
+
+    .map-topbar-btn,
+    .map-topbar-tools .map-modes-toggle,
+    .map-topbar-tools .open-province-btn,
+    .map-mobile-menu {
+        width: 36px;
+        min-width: 36px;
+        height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-topbar-btn,
+    .map-site-navigation a,
+    .map-topbar-tools .map-modes-toggle,
+    .map-topbar-tools .open-province-btn {
+        transition: none;
+    }
+}

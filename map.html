@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sixieme Terre</title>
+
+    <title>Sixième Terre — Карта</title>
+
     <link rel="stylesheet" href="src/css/main.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="icon" href="src/assets/avatarka_faux.png" type="image/png">
@@ -11,181 +14,391 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.1/css/all.css">
-    <link href='https://unpkg.com/css.gg@2.0.0/icons/css/all.css' rel='stylesheet'>
+    <link href="https://unpkg.com/css.gg@2.0.0/icons/css/all.css" rel="stylesheet">
 </head>
+
 <body class="page-map">
 
-    <!-- ===== ЛЕВАЯ ПАНЕЛЬ ИНСТРУМЕНТОВ (САМАЯ ПЕРВАЯ, ВНЕ ВСЕХ КОНТЕЙНЕРОВ) ===== -->
-    
-<div class="left-tools">
-    <button
-        id="map-modes-toggle"
-        class="left-tool-btn map-modes-toggle"
-        title="Режимы карт"
-        aria-controls="map-modes-panel"
-        aria-expanded="false"
-        type="button"
-    >
-        <span class="material-icons" aria-hidden="true">map</span>
-    </button>
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
 
-    <button id="sidebar-toggle" class="left-tool-btn" title="Меню">
-        <span class="material-icons">menu</span>
-    </button>
+    <header class="map-topbar">
 
-    <button id="markers-toggle" class="left-tool-btn" title="Маркеры">
-        <span class="material-icons">place</span>
-    </button>
+        <a href="index.html" class="map-brand" aria-label="Sixième Terre — главная">
+            <span class="material-icons" aria-hidden="true">account_balance</span>
+            <span>Sixième Terre</span>
+        </a>
 
-    <button id="filters-toggle" class="left-tool-btn" title="Фильтры">
-        <span class="material-icons">filter_list</span>
-    </button>
+        <nav class="map-site-navigation" aria-label="Основная навигация">
+            <a href="map.html" class="active" aria-current="page">Карта</a>
+            <a href="countries.html">Государства</a>
+            <a href="wiki.html">Wiki</a>
+            <a href="admin.html">Управление</a>
+        </nav>
 
-    <button id="fullscreen-btn" class="left-tool-btn" title="Полноэкранный режим">
-        <span class="material-icons">fullscreen</span>
-    </button>
+        <div class="map-topbar-tools" aria-label="Основные инструменты карты">
 
-    <button id="coords-toggle" class="left-tool-btn" title="Координаты">
-        <span class="material-icons">gps_fixed</span>
-    </button>
+            <div class="map-topbar-group">
 
-    <button id="info-toggle" class="left-tool-btn" title="Условные обозначения">
-        <span class="material-icons">info</span>
-    </button>
+                <button
+                    id="map-modes-toggle"
+                    class="map-topbar-btn map-modes-toggle"
+                    title="Режимы карты"
+                    aria-label="Режимы карты"
+                    aria-controls="map-modes-panel"
+                    aria-expanded="false"
+                    type="button"
+                >
+                    <span class="material-icons" aria-hidden="true">map</span>
+                    <span class="map-topbar-label">Режимы</span>
+                </button>
 
-    <button id="measurement-toggle" class="left-tool-btn" title="Измерение расстояний">
-        <span class="material-icons">straighten</span>
-    </button>
-</div>
+                <button
+                    id="open-province-panel"
+                    class="map-topbar-btn open-province-btn"
+                    title="Список провинций"
+                    aria-label="Список провинций"
+                    type="button"
+                >
+                    <span class="material-icons" aria-hidden="true">auto_stories</span>
+                    <span class="map-topbar-label">Провинции</span>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="map-topbar-extra">
+
+            <button
+                class="map-topbar-btn map-topbar-future"
+                type="button"
+                disabled
+                title="Статистика будет добавлена"
+            >
+                <span class="material-icons" aria-hidden="true">query_stats</span>
+                <span class="map-topbar-label">Статистика</span>
+            </button>
+
+            <button
+                class="map-topbar-btn map-topbar-future"
+                type="button"
+                disabled
+                title="Настройки будут добавлены"
+            >
+                <span class="material-icons" aria-hidden="true">settings</span>
+                <span class="map-topbar-label">Настройки</span>
+            </button>
+
+        </div>
+
+        <button
+            id="sidebar-toggle"
+            class="map-mobile-menu"
+            title="Навигация"
+            aria-label="Открыть навигацию"
+            type="button"
+        >
+            <span class="material-icons" aria-hidden="true">menu</span>
+        </button>
+
+    </header>
 
 
-    <!-- Список провинций -->
-    <button id="open-province-panel" class="open-province-btn" title="Список провинций">
-        <span class="material-icons">auto_stories</span>
-    </button>
-    
-<!-- ===== ПАНЕЛЬ РЕЖИМОВ КАРТЫ ===== -->
-<div
-    id="map-modes-panel"
-    class="tool-panel map-modes-panel"
-    aria-labelledby="map-modes-heading"
-    aria-hidden="true"
->
-    <h3 id="map-modes-heading">Режимы карты</h3>
+    <!-- ЛЕВАЯ ПАНЕЛЬ ИНСТРУМЕНТОВ -->
+
+    <div class="left-tools">
+
+        <button
+            id="markers-toggle"
+            class="left-tool-btn"
+            title="Маркеры"
+            aria-label="Маркеры"
+            aria-controls="markers-panel"
+            type="button"
+        >
+            <span class="material-icons" aria-hidden="true">place</span>
+        </button>
+
+        <button
+            id="info-toggle"
+            class="left-tool-btn"
+            title="Условные обозначения"
+            aria-label="Условные обозначения"
+            aria-controls="legend-panel"
+            type="button"
+        >
+            <span class="material-icons" aria-hidden="true">info</span>
+        </button>
+
+        <div class="left-tools-divider"></div>
+
+        <button
+            id="coords-toggle"
+            class="left-tool-btn"
+            title="Координаты"
+            aria-label="Координаты"
+            aria-controls="coords-panel"
+            type="button"
+        >
+            <span class="material-icons" aria-hidden="true">gps_fixed</span>
+        </button>
+
+        <button
+            id="measurement-toggle"
+            class="left-tool-btn"
+            title="Измерения"
+            aria-label="Измерения"
+            aria-controls="measurement-panel"
+            type="button"
+        >
+            <span class="material-icons" aria-hidden="true">straighten</span>
+        </button>
+
+        <div class="left-tools-divider"></div>
+
+        <button
+            id="chronology-toggle"
+            class="left-tool-btn"
+            title="Хронология карты"
+            aria-label="Хронология карты"
+            aria-controls="chronology-panel"
+            type="button"
+        >
+            <span class="material-icons" aria-hidden="true">history</span>
+        </button>
+
+    </div>
+
+        </div>
+
+        <button
+            id="fullscreen-btn"
+            class="fullscreen-map-btn"
+            title="Полноэкранный режим"
+            aria-label="Полноэкранный режим"
+            type="button"
+        >
+            <span class="material-icons" aria-hidden="true">fullscreen</span>
+        </button>
+
+    <!-- РЕЖИМЫ КАРТЫ -->
 
     <div
-        id="map-mode-list"
-        class="map-mode-list"
-    ></div>
-</div>
+        id="map-modes-panel"
+        class="tool-panel map-modes-panel"
+        aria-labelledby="map-modes-heading"
+        aria-hidden="true"
+    >
+        <h3 id="map-modes-heading">Режимы карты</h3>
+        <div id="map-mode-list" class="map-mode-list"></div>
+    </div>
 
 
-<!-- ===== ПАНЕЛИ ИНСТРУМЕНТОВ (ВЫЕЗЖАЮЩИЕ) ===== -->
+    <!-- МАРКЕРЫ -->
+
     <div id="markers-panel" class="tool-panel">
+
         <div class="filter-section">
             <h4>Маркеры</h4>
             <div id="marker-filters"></div>
         </div>
+
     </div>
 
-    <div id="filters-panel" class="tool-panel">
-        <!-- Сюда динамически будут подгружаться фильтры -->
+
+    <!-- УСЛОВНЫЕ ОБОЗНАЧЕНИЯ -->
+
+    <div id="legend-panel" class="tool-panel">
+
+        <h3>Условные обозначения</h3>
+
+        <div id="legend-content">
+            <p class="map-panel-placeholder">
+                Обозначения будут соответствовать активному режиму карты.
+            </p>
+        </div>
+
     </div>
+
+
+    <!-- ХРОНОЛОГИЯ -->
+
+    <div id="chronology-panel" class="tool-panel chronology-panel">
+
+        <h3>Хронология карты</h3>
+
+        <div class="chronology-content">
+
+            <div class="chronology-current-turn">
+                <span class="chronology-caption">Текущий ход</span>
+                <strong id="chronology-current-turn-value">—</strong>
+            </div>
+
+            <div class="chronology-controls">
+
+                <button id="chronology-previous" class="wiki-link" type="button" disabled>
+                    <span class="material-icons">chevron_left</span>
+                    Предыдущий ход
+                </button>
+
+                <button id="chronology-next" class="wiki-link" type="button" disabled>
+                    Следующий ход
+                    <span class="material-icons">chevron_right</span>
+                </button>
+
+            </div>
+
+            <div id="chronology-events" class="chronology-events">
+                <p class="map-panel-placeholder">
+                    История изменений карты появится после подключения системы ходов.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- КООРДИНАТЫ -->
 
     <div id="coords-panel" class="tool-panel">
+
         <div class="filter-section">
+
             <h4>Координаты</h4>
-            <p id="coords-display" style="font-family: 'Courier New', monospace; font-size: 1.1rem; margin: 8px 0;">
-                X: 0, Y: 0
-            </p>
-            <button id="coords-mode-toggle" class="wiki-link" style="width: 100%; text-align: center; margin-bottom: 6px;">
-                Выкл
-            </button>
-            <button id="copy-coords-btn" class="wiki-link" style="width: 100%; text-align: center;">
-                Копировать
-            </button>
-            <button id="clear-crosshair-btn" class="wiki-link" style="width: 100%; text-align: center; margin-top: 6px;">
-                Сброс
-            </button>
+
+            <p id="coords-display">X: 0, Y: 0</p>
+
+            <button id="coords-mode-toggle" class="wiki-link" type="button">Выкл</button>
+            <button id="copy-coords-btn" class="wiki-link" type="button">Копировать</button>
+            <button id="clear-crosshair-btn" class="wiki-link" type="button">Сброс</button>
+
         </div>
+
     </div>
 
-<!-- Площадь и расстояние  -->    
 
-<div id="measurement-panel" class="tool-panel">
-    <div class="filter-section">
-        <h4>Измерения</h4>
-        <p id="measurement-result">
-            Нажмите на карту, чтобы поставить первую точку.
-        </p>
-        <button id="measurement-type-btn" class="wiki-link">
-            Режим: расстояние
-        </button>
-        <button id="measurement-mode-btn" class="wiki-link">
-            Редактирование: ВЫКЛ
-        </button>
-        <button id="measurement-undo-btn" class="wiki-link">
-            Отменить последнюю точку
-        </button>
-        <button id="measurement-reset-btn" class="wiki-link">
-            Сбросить измерение
-        </button>
+    <!-- ИЗМЕРЕНИЯ -->
+
+    <div id="measurement-panel" class="tool-panel">
+
+        <div class="filter-section">
+
+            <h4>Измерения</h4>
+
+            <p id="measurement-result">
+                Нажмите на карту, чтобы поставить первую точку.
+            </p>
+
+            <button id="measurement-type-btn" class="wiki-link" type="button">
+                Режим: расстояние
+            </button>
+
+            <button id="measurement-mode-btn" class="wiki-link" type="button">
+                Редактирование: ВЫКЛ
+            </button>
+
+            <button id="measurement-undo-btn" class="wiki-link" type="button">
+                Отменить последнюю точку
+            </button>
+
+            <button id="measurement-reset-btn" class="wiki-link" type="button">
+                Сбросить измерение
+            </button>
+
+        </div>
+
     </div>
-</div>
 
-    <!-- ===== БОКОВАЯ ПАНЕЛЬ (ГАМБУРГЕР) ===== -->
+
+    <!-- МОБИЛЬНАЯ НАВИГАЦИЯ -->
+
     <div id="sidebar" class="sidebar">
+
         <div class="sidebar-header">
+
             <h3>Навигация</h3>
-            <button id="sidebar-close" class="sidebar-close">
+
+            <button
+                id="sidebar-close"
+                class="sidebar-close"
+                aria-label="Закрыть меню"
+                type="button"
+            >
                 <span class="material-icons">close</span>
             </button>
+
         </div>
+
         <div class="sidebar-content">
-            <div class="sidebar-footer">
-                <a href="index.html" class="sidebar-link">🏠 На главную</a>
-                <a href="wiki.html" class="sidebar-link">📖 Вики</a>
-                <a href="stats.html" class="sidebar-link">📊 Статистика</a>
-                <a href="settings.html" class="sidebar-link">⚙️ Настройки</a>
-                <a href="admin.html" class="sidebar-link">🔧 Админка</a>
-            </div>
+
+            <nav class="sidebar-footer">
+                <a href="index.html" class="sidebar-link">Sixième Terre</a>
+                <a href="map.html" class="sidebar-link">Карта</a>
+                <a href="countries.html" class="sidebar-link">Государства</a>
+                <a href="wiki.html" class="sidebar-link">Wiki</a>
+                <a href="admin.html" class="sidebar-link">Управление</a>
+            </nav>
+
         </div>
+
     </div>
 
-    <!-- ===== КАРТА ===== -->
+
+    <!-- КАРТА -->
+
     <div id="map"></div>
 
-    <!-- ===== ИНФОРМАЦИОННАЯ ПАНЕЛЬ (ДЛЯ МАРКЕРОВ И ПРОВИНЦИЙ) ===== -->
+
+    <!-- УНИВЕРСАЛЬНАЯ ИНФОРМАЦИОННАЯ ПАНЕЛЬ -->
+
     <div id="info-panel" class="info-panel" style="display: none;"></div>
 
-    <!-- ===== ПОЛНОЭКРАННАЯ ПАНЕЛЬ ПРОВИНЦИЙ ===== -->
-<div id="province-panel" class="fullscreen-panel" style="display: none;">
-    <div class="panel-header">
-        <h2>📋 Список провинций</h2>
-        <button id="close-province-panel" class="panel-close-btn">✖</button>
-    </div>
-    <div class="panel-content">
-        <!-- Поиск -->
-        <div class="panel-search">
-            <input type="text" id="panel-search-input" placeholder="Поиск по ID или названию...">
-            <button id="panel-search-mode" class="panel-search-btn">🔍 ID</button>
-            <button id="panel-sort-toggle" class="panel-search-btn">Сорт: ID</button>
-            <button id="panel-search-submit" class="panel-search-btn">🔍 Найти</button>
-            <button id="panel-reset-filters" class="panel-reset-btn">Сбросить фильтры</button>
-            <span id="panel-count" class="panel-count">—</span>
-        </div>
-        <!-- Фильтры (будут позже) -->
-        <div id="panel-filters-container"></div>
-        <!-- Список провинций -->
-        <div id="panel-province-list" class="panel-province-grid"></div>
-    </div>
-</div>
 
-    <!-- ===== СКРИПТЫ ===== -->
+    <!-- СПИСОК ПРОВИНЦИЙ -->
+
+    <div id="province-panel" class="fullscreen-panel" style="display: none;">
+
+        <div class="panel-header">
+            <h2>Список провинций</h2>
+            <button id="close-province-panel" class="panel-close-btn" type="button">✖</button>
+        </div>
+
+        <div class="panel-content">
+
+            <div class="panel-search">
+
+                <input
+                    type="text"
+                    id="panel-search-input"
+                    placeholder="Поиск по ID или названию..."
+                >
+
+                <button id="panel-search-mode" class="panel-search-btn">🔍 ID</button>
+                <button id="panel-sort-toggle" class="panel-search-btn">Сорт: ID</button>
+                <button id="panel-search-submit" class="panel-search-btn">Найти</button>
+                <button id="panel-reset-filters" class="panel-reset-btn">Сбросить фильтры</button>
+
+                <span id="panel-count" class="panel-count">—</span>
+
+            </div>
+
+            <div id="panel-filters-container"></div>
+            <div id="panel-province-list" class="panel-province-grid"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- СКРИПТЫ -->
+
     <script src="https://unpkg.com/d3@7/dist/d3.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script type="module" src="src/js/main.js"></script>
+
 </body>
 </html>

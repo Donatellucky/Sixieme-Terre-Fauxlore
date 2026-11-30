@@ -305,23 +305,19 @@ function loadCardBackgrounds(container) {
 /**
  * Показывает или скрывает инструменты провинций.
  */
+
 function updateProvinceTools(visible) {
+
     const provinceButton =
         document.getElementById('open-province-panel');
-
-    const filtersButton =
-        document.getElementById('filters-toggle');
 
     if (provinceButton) {
         provinceButton.style.display =
             visible ? 'flex' : 'none';
     }
 
-    if (filtersButton) {
-        filtersButton.style.display =
-            visible ? 'flex' : 'none';
-    }
 }
+
 
 
 /**
