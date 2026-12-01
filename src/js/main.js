@@ -57,6 +57,14 @@ import {
     initEntityCardRenderer
 } from './entities/entity-card-renderer.js';
 
+import {
+    createProvinceStyleEngine
+} from './map/spatial/province-style-engine.js';
+
+import {
+    getMapModeId
+} from './data/map-mode-state.js';
+
 
 document.addEventListener('DOMContentLoaded', async () => {
     console.log('Sixième Terre запущен');
@@ -154,21 +162,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 4.2. Запускаем новую систему геометрии.
 
     try {
-        const provinceSystem =
-            await createProvinceSystem({
+        const provinceStyleEngine = createProvinceStyleEngine();
+        const provinceSystem = await createProvinceSystem({
                 map,
 
                 baseUrl:
                     './src/data/provinces/geometry/',
 
-                style: () => ({
-                    color: '#b9a3d6',
-                    weight: 0.8,
-                    opacity: 0.8,
-
-                    fillColor: '#8b72a8',
-                    fillOpacity: 0.12
-                }),
+                style: (feature, state) => {
+                return provinceStyleEngine.getStyle(feature, {
+                    ...state,
+                    modeId: getMapModeId(),
+                });
+            },
 
                 onTileError: ({ tileId, error }) => {
                     console.error(

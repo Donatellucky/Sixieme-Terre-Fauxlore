@@ -142,6 +142,7 @@ export function createProvinceRenderer({
 
     // Последняя выделенная провинция.
     let highlightedProvinceId = null;
+    let hoveredProvinceId = null;
     // Защита от гонок при одновременном выборе провинций.
     let highlightRequestId = 0;
 
@@ -193,20 +194,46 @@ export function createProvinceRenderer({
      * Если провинция выделена, применяем
      * специальное оформление.
      */
+
     function getFeatureStyle(feature) {
         const provinceId = feature?.properties?.province_id;
 
-        if (provinceId === highlightedProvinceId) {
-            return {
-                color: '#ffffff',
-                weight: 2,
-                opacity: 1,
-                fillColor: '#c9a7ff',
-                fillOpacity: 0.55,
-            };
+        return style(feature, {
+            selected: provinceId === highlightedProvinceId,
+            hovered: provinceId === hoveredProvinceId,
+            zoom: map.getZoom(),
+        });
+    }
+    
+
+    /**
+     * Обновляет оформление всех фрагментов провинции.
+     */
+    function restyleProvince(provinceId) {
+        if (!provinceId) {
+            return;
         }
 
-        return style(feature);
+        const layers = provinceLayers.get(provinceId);
+
+        if (!layers) {
+            return;
+        }
+
+        for (const layer of layers) {
+            layer.setStyle(getFeatureStyle(layer.feature));
+        }
+    }
+
+    /**
+     * Обновляет оформление всех загруженных провинций.
+     *
+     * Используется при смене масштаба и режима карты.
+     */
+    function restyleAll() {
+        for (const provinceId of provinceLayers.keys()) {
+            restyleProvince(provinceId);
+        }
     }
 
     /**
@@ -245,6 +272,34 @@ export function createProvinceRenderer({
                     provinceId,
                     featureLayer
                 );
+
+
+                featureLayer.on('mouseover', () => {
+                    if (!interactive || !provinceId) {
+                        return;
+                    }
+
+                    if (hoveredProvinceId === provinceId) {
+                        return;
+                    }
+
+                    const previousProvinceId = hoveredProvinceId;
+
+                    hoveredProvinceId = provinceId;
+
+                    restyleProvince(previousProvinceId);
+                    restyleProvince(provinceId);
+                });
+
+                featureLayer.on('mouseout', () => {
+                    if (hoveredProvinceId !== provinceId) {
+                        return;
+                    }
+
+                    hoveredProvinceId = null;
+
+                    restyleProvince(provinceId);
+                });
 
                 if (typeof onProvinceClick === 'function') {
                     featureLayer.on('click', (event) => {
@@ -397,47 +452,45 @@ export function createProvinceRenderer({
  * @param {string} provinceId
  * @returns {Promise<boolean>}
  */
-async function highlightProvince(provinceId) {
-    if (destroyed || !provinceId) {
-        return false;
-    }
 
-    const requestId = ++highlightRequestId;
-
-    const layers = await loadProvince(provinceId);
-
-    // Защита от устаревшего запроса.
-    if (
-        destroyed ||
-        requestId !== highlightRequestId
-    ) {
-        return false;
-    }
-
-    if (layers.length === 0) {
-        return false;
-    }
-
-    resetHighlight();
-
-    highlightedProvinceId = provinceId;
-
-    for (const layer of layers) {
-        layer.setStyle({
-            color: '#ffffff',
-            weight: 2,
-            opacity: 1,
-            fillColor: '#c9a7ff',
-            fillOpacity: 0.55,
-        });
-
-        if (typeof layer.bringToFront === 'function') {
-            layer.bringToFront();
+    /**
+     * Выделяет провинцию по постоянному ID.
+     *
+     * Перед выделением загружает все её фрагменты.
+     */
+    async function highlightProvince(provinceId) {
+        if (destroyed || !provinceId) {
+            return false;
         }
-    }
 
-    return true;
-}
+        const requestId = ++highlightRequestId;
+        const layers = await loadProvince(provinceId);
+
+        if (
+            destroyed ||
+            requestId !== highlightRequestId
+        ) {
+            return false;
+        }
+
+        if (layers.length === 0) {
+            return false;
+        }
+
+        resetHighlight();
+
+        highlightedProvinceId = provinceId;
+
+        restyleProvince(provinceId);
+
+        for (const layer of layers) {
+            if (typeof layer.bringToFront === 'function') {
+                layer.bringToFront();
+            }
+        }
+
+        return true;
+    }
 
     /**
      * Внутренний сброс выделения.
@@ -447,15 +500,11 @@ async function highlightProvince(provinceId) {
             return;
         }
 
-        const layers = provinceLayers.get(highlightedProvinceId);
-
-        if (layers) {
-            for (const layer of layers) {
-                layer.setStyle(style(layer.feature));
-            }
-        }
+        const previousProvinceId = highlightedProvinceId;
 
         highlightedProvinceId = null;
+
+        restyleProvince(previousProvinceId);
     }
 
     /**
@@ -511,14 +560,22 @@ async function highlightProvince(provinceId) {
      * Отключается только обработка указателя
      * на области панели провинций.
      */
-    function setInteractive(enabled) {
-        interactive = Boolean(enabled);
+   function setInteractive(enabled) {
+    interactive = Boolean(enabled);
 
-        provincePane.style.pointerEvents =
-            interactive ? 'auto' : 'none';
+    provincePane.style.pointerEvents =
+        interactive ? 'auto' : 'none';
 
-        return interactive;
+    if (!interactive && hoveredProvinceId) {
+        const previousProvinceId = hoveredProvinceId;
+
+        hoveredProvinceId = null;
+
+        restyleProvince(previousProvinceId);
     }
+
+    return interactive;
+}
 
         /**
      * Перемещает карту к провинции по её пространственному индексу.
@@ -558,6 +615,7 @@ async function highlightProvince(provinceId) {
             pendingTiles: pendingTiles.size,
             registeredProvinces: provinceLayers.size,
             highlightedProvinceId,
+            hoveredProvinceId,
             visible,
             interactive,
         };
@@ -573,7 +631,13 @@ async function highlightProvince(provinceId) {
         destroyed = true;
 
         map.off('moveend', refreshVisibleTiles);
+                map.off('zoomend', restyleAll);
 
+        window.removeEventListener(
+            'map:modechange',
+            handleMapModeChange
+        );
+        
         for (const layer of tileLayers.values()) {
             map.removeLayer(layer);
         }
@@ -583,14 +647,32 @@ async function highlightProvince(provinceId) {
         pendingTiles.clear();
 
         highlightedProvinceId = null;
+        hoveredProvinceId = null;
     }
 
-    // При перемещении и масштабировании карты
-    // проверяем, нужны ли дополнительные тайлы.
+    
+    /**
+     * Обновляет стили после смены режима карты.
+     */
+    function handleMapModeChange() {
+        restyleAll();
+    }
+
+    // При перемещении карты загружаем необходимые тайлы.
     map.on('moveend', refreshVisibleTiles);
+
+    // При изменении масштаба обновляем толщину границ.
+    map.on('zoomend', restyleAll);
+
+    // При смене режима обновляем оформление провинций.
+    window.addEventListener(
+        'map:modechange',
+        handleMapModeChange
+    );
 
     // Первоначальная загрузка видимой области.
     refreshVisibleTiles();
+
 
     return {
         refreshVisibleTiles,
