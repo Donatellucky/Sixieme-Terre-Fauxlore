@@ -1,20 +1,23 @@
-
 const PREFIX = 'province=';
 
 function getProvinceSystem() {
     const system = window.provinceSystem;
 
     if (
-    typeof system?.getProvince !== 'function' ||
-    typeof system?.selectProvince !== 'function' ||
-    typeof system?.clearSelection !== 'function'
+        typeof system?.getProvince !== 'function' ||
+        typeof system?.selectProvince !== 'function' ||
+        typeof system?.clearSelection !== 'function'
     ) {
-        console.warn('[URL Hash] Новая система провинций ещё не готова.');
+        console.warn(
+            '[URL Hash] Новая система провинций ещё не готова.'
+        );
+
         return null;
     }
 
     return system;
 }
+
 
 // ===== ЧТЕНИЕ HASH =====
 
@@ -40,6 +43,7 @@ export function readProvinceIdFromHash() {
     }
 }
 
+
 // ===== ЗАПИСЬ HASH =====
 
 export function setProvinceHash(id) {
@@ -51,6 +55,7 @@ export function setProvinceHash(id) {
 
     window.history.pushState(null, '', next);
 }
+
 
 // ===== ОЧИСТКА HASH =====
 
@@ -64,6 +69,7 @@ export function clearProvinceHash() {
     );
 }
 
+
 // ===== ПРИМЕНЕНИЕ HASH =====
 
 export async function applyProvinceHash() {
@@ -73,26 +79,25 @@ export async function applyProvinceHash() {
 
     const id = readProvinceIdFromHash();
 
-    // В URL нет выбранной провинции.
     if (!id) {
-        system.controller.clearSelection({
+        system.clearSelection({
             source: 'url-hash'
         });
 
         return;
     }
 
-    // Проверяем наличие провинции в новой системе.
-    const province = system.registry.getProvince(id);
+    const province = system.getProvince(id);
 
     if (!province) {
-        console.warn(`[URL Hash] Провинция ${id} не найдена.`);
+        console.warn(
+            `[URL Hash] Провинция ${id} не найдена.`
+        );
 
-        system.controller.clearSelection({
+        system.clearSelection({
             source: 'url-hash'
         });
 
-        // Удаляем некорректный hash без создания новой записи истории.
         window.history.replaceState(
             null,
             '',
@@ -103,42 +108,46 @@ export async function applyProvinceHash() {
     }
 
     try {
-        // Выделяем провинцию и перемещаем к ней карту.
-        await system.controller.selectProvince(id, {
+        const selected = await system.selectProvince(id, {
             focus: true,
             source: 'url-hash'
         });
+
+        if (!selected) {
+            console.warn(
+                `[URL Hash] Не удалось выбрать провинцию ${id}.`
+            );
+        }
+
     } catch (error) {
         console.error(
-            `[URL Hash] Не удалось выбрать провинцию ${id}:`,
+            `[URL Hash] Ошибка выбора провинции ${id}:`,
             error
         );
     }
 }
 
+
 // ===== СИНХРОНИЗАЦИЯ С ИСТОРИЕЙ =====
 
 export function initHashListener() {
-    // Браузер вернулся к предыдущему или следующему URL.
     window.addEventListener('popstate', () => {
         applyProvinceHash();
     });
 
-    // Пользователь выбрал провинцию.
     window.addEventListener('province:opened', event => {
-        // Не создаём новую запись истории при восстановлении из URL.
         if (event.detail?.source === 'url-hash') return;
 
-        const id = event.detail?.provinceId ?? event.detail?.id;
+        const id =
+            event.detail?.provinceId ??
+            event.detail?.id;
 
         if (id != null) {
             setProvinceHash(id);
         }
     });
 
-    // Пользователь снял выбор.
     window.addEventListener('province:closed', event => {
-        // Восстановление состояния из URL не должно менять историю.
         if (event.detail?.source === 'url-hash') return;
 
         clearProvinceHash();

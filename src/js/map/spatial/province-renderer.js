@@ -129,7 +129,10 @@ export function createProvinceRenderer({
     }
 
     provincePane.style.zIndex = String(paneZIndex);
-    provincePane.style.pointerEvents = 'auto';
+    // Единый Canvas Renderer для всех тайлов провинций.
+    const provinceCanvasRenderer = L.canvas({
+        pane: paneName
+    });
     
     // Leaflet-слои отдельных тайлов.
     const tileLayers = new Map();
@@ -235,10 +238,13 @@ export function createProvinceRenderer({
 
         const layer = L.geoJSON(leafletGeoJSON, {
             pane: paneName,
+            renderer: provinceCanvasRenderer,
+            interactive: true,
             style: getFeatureStyle,
 
             onEachFeature(feature, featureLayer) {
                 const provinceId =
+                    featureLayer.options.interactive = interactive;
                     feature?.properties?.province_id;
 
                 registerProvinceLayer(
@@ -280,7 +286,10 @@ export function createProvinceRenderer({
         if (tileLayers.has(tileId)) {
             return tileLayers.get(tileId);
         }
-
+        
+        if (map.hasLayer(provinceCanvasRenderer)) {
+            map.removeLayer(provinceCanvasRenderer);
+        }
         if (pendingTiles.has(tileId)) {
             return pendingTiles.get(tileId);
         }
@@ -514,8 +523,19 @@ async function highlightProvince(provinceId) {
     function setInteractive(enabled) {
         interactive = Boolean(enabled);
 
-        provincePane.style.pointerEvents =
-            interactive ? 'auto' : 'none';
+        for (const layers of provinceLayers.values()) {
+            for (const layer of layers) {
+                layer.options.interactive = interactive;
+            }
+        }
+
+        if (!interactive && hoveredProvinceId) {
+            const previousProvinceId = hoveredProvinceId;
+
+            hoveredProvinceId = null;
+
+            restyleProvince(previousProvinceId);
+        }
 
         return interactive;
     }

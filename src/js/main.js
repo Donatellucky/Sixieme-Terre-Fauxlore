@@ -13,8 +13,8 @@ import {
 } from './map/spatial/province-system.js';
 
 import {
-    loadProvinces
-} from "./data/provinces.js";
+    createProvinceStyleEngine
+} from './map/spatial/province-style-engine.js';
 
 import {
     loadObjects
@@ -145,53 +145,44 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 4. ПРОВИНЦИИ
     // =========================================
 
-    // 4.1. Пока сохраняем старую систему
-    // игровых свойств и совместимости.
-
-    await loadProvinces(map);
-
-
     // 4.2. Запускаем новую систему геометрии.
-
     try {
-        const provinceSystem =
-            await createProvinceSystem({
-                map,
+        const provinceStyleEngine = createProvinceStyleEngine();
 
-                baseUrl:
-                    './src/data/provinces/geometry/',
+        const provinceSystem = await createProvinceSystem({
+        map,
 
-                style: () => ({
-                    color: '#b9a3d6',
-                    weight: 0.8,
-                    opacity: 0.8,
+        baseUrl: './src/data/provinces/geometry/',
 
-                    fillColor: '#8b72a8',
-                    fillOpacity: 0.12
-                }),
-
-                onTileError: ({ tileId, error }) => {
-                    console.error(
-                        `Ошибка загрузки тайла ${tileId}:`,
-                        error
-                    );
-                }
+        style: (feature, state) => {
+            return provinceStyleEngine.getStyle(feature, {
+                ...state,
+                modeId: getMapModeId(),
             });
+        },
 
-        mapModeControls.setProvinceSystem(
-            provinceSystem
-        );
+        onTileError: ({ tileId, error }) => {
+            console.error(
+                `Ошибка загрузки тайла ${tileId}:`,
+                error
+            );
+        }
+    });
 
-        window.provinceSystem = provinceSystem;
+    // Сначала публикуем публичный API системы.
+    window.provinceSystem = provinceSystem;
 
-        window.dispatchEvent(
-            new CustomEvent('province-system:ready')
-        );
+    // Затем подключаем систему к режимам карты.
+    mapModeControls.setProvinceSystem(provinceSystem);
 
-        console.log(
-            'Новая система провинций запущена',
-            provinceSystem.getStats()
-        );
+    window.dispatchEvent(
+        new CustomEvent('province-system:ready')
+    );
+
+    console.log(
+        'Новая система провинций запущена',
+        provinceSystem.getStats()
+    );
 
     } catch (error) {
         console.error(

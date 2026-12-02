@@ -1,5 +1,6 @@
 
 import { MEASUREMENT_CONFIG } from './measurement-config.js';
+import { getMapMode } from '../data/map-mode-state.js';
 
 export function initMeasurementTool(map) {
     const toggle = document.getElementById('measurement-toggle');
@@ -24,19 +25,22 @@ export function initMeasurementTool(map) {
     let active = false;
     let measurementType = 'distance';
 
-    function setProvinceInteraction(enabled) {
+    function syncProvinceInteraction() {
     const provinceSystem = window.provinceSystem;
 
     if (!provinceSystem) {
         return;
     }
 
-    provinceSystem.setInteractive(enabled);
-    }
+    const mode = getMapMode();
 
-    window.addEventListener('province-system:ready', () => {
-        setProvinceInteraction(!active);
-    });
+    const provinceToolsEnabled =
+        Boolean(mode?.features?.provinceTools);
+
+    provinceSystem.setInteractive(
+        provinceToolsEnabled && !active
+    );
+}
 
     function calculateDistance() {
         let distance = 0;
@@ -244,7 +248,7 @@ function setActive(value) {
     ? 'Редактирование: ВКЛ'
     : 'Редактирование: ВЫКЛ';
 
-    setProvinceInteraction(!active);
+    syncProvinceInteraction();
 
     if (active) {
         map.on('click', onMapClick);
@@ -283,6 +287,14 @@ undoButton.addEventListener('click', () => {
 resetButton.addEventListener('click', () => {
     points.length = 0;
     renderMeasurement();
+});
+
+window.addEventListener('province-system:ready', () => {
+    syncProvinceInteraction();
+});
+
+window.addEventListener('map:modechange', () => {
+    syncProvinceInteraction();
 });
 
 renderMeasurement();

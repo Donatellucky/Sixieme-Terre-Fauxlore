@@ -6,10 +6,6 @@ import {
     DEFAULT_MAP_MODE
 } from "../data/map-modes.js";
 
-import {
-    setProvinceLayerVisible
-} from "../data/provinces.js";
-
 import { getMapModeId, getMapMode, setMapMode, syncMapModeToDOM } from "../data/map-mode-state.js";
 let currentBaseLayer = null;
 // Подключённая новая система провинций.
@@ -106,37 +102,31 @@ export function initMapModeControls(map) {
      *
      * Вызывается после загрузки провинций.
      */
-    function syncModeFeatures() {
-        const mode = getMapMode();
+function syncModeFeatures() {
+    const mode = getMapMode();
 
-        if (!mode) {
-            return;
-        }
+    if (!mode) {
+        return;
+    }
 
-        // Если новая система подключена,
-        // старый слой больше не должен перехватывать клики.
-        if (activeProvinceSystem) {
-            setProvinceLayerVisible(map, false);
-
-            activeProvinceSystem.setVisible(
-                mode.features.provinces
-            );
-        } else {
-            // Временный fallback до подключения новой системы.
-            setProvinceLayerVisible(
-                map,
-                mode.features.provinces
-            );
-        }
-
-        updateProvinceTools(
-            mode.features.provinceTools
+    if (activeProvinceSystem) {
+        activeProvinceSystem.setVisible(
+            Boolean(mode.features.provinces)
         );
 
-        updateChronology(
-            mode.features.chronology
+        activeProvinceSystem.setInteractive(
+            Boolean(mode.features.provinceTools)
         );
     }
+
+    updateProvinceTools(
+        mode.features.provinceTools
+    );
+
+    updateChronology(
+        mode.features.chronology
+    );
+}
 
     /**
      * Возвращает конфигурацию активного режима.
@@ -190,18 +180,14 @@ function switchMapMode(map, modeId, announce = true) {
     // Если новая система подключена,
     // старый слой больше не должен перехватывать клики.
     if (activeProvinceSystem) {
-        setProvinceLayerVisible(map, false);
+    activeProvinceSystem.setVisible(
+        Boolean(mode.features.provinces)
+    );
 
-        activeProvinceSystem.setVisible(
-            mode.features.provinces
-        );
-    } else {
-        // Временный fallback до подключения новой системы.
-        setProvinceLayerVisible(
-            map,
-            mode.features.provinces
-        );
-    }
+    activeProvinceSystem.setInteractive(
+        Boolean(mode.features.provinceTools)
+    );
+}
 
     // Единый источник состояния рассылает событие только при реальном изменении.
     if (announce) {
