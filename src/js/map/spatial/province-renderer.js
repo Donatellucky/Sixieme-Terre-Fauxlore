@@ -145,6 +145,10 @@ export function createProvinceRenderer({
 
     // Последняя выделенная провинция.
     let highlightedProvinceId = null;
+
+    // Провинция, на которую сейчас наведён указатель.
+    let hoveredProvinceId = null;
+
     // Защита от гонок при одновременном выборе провинций.
     let highlightRequestId = 0;
 
@@ -199,17 +203,11 @@ export function createProvinceRenderer({
     function getFeatureStyle(feature) {
         const provinceId = feature?.properties?.province_id;
 
-        if (provinceId === highlightedProvinceId) {
-            return {
-                color: '#ffffff',
-                weight: 2,
-                opacity: 1,
-                fillColor: '#c9a7ff',
-                fillOpacity: 0.55,
-            };
-        }
-
-        return style(feature);
+        return style(feature, {
+            selected: provinceId === highlightedProvinceId,
+            hovered: provinceId === hoveredProvinceId,
+            zoom: map.getZoom(),
+        });
     }
 
     /**
@@ -228,6 +226,49 @@ export function createProvinceRenderer({
     }
 
     /**
+     * Повторно применяет актуальный стиль ко всем
+     * геометрическим фрагментам провинции.
+     */
+    function restyleProvince(provinceId) {
+        if (!provinceId) {
+            return;
+        }
+
+        const layers = provinceLayers.get(provinceId);
+
+        if (!layers) {
+            return;
+        }
+
+        for (const layer of layers) {
+            layer.setStyle(
+                getFeatureStyle(layer.feature)
+            );
+        }
+    }
+
+    /**
+     * Устанавливает или снимает наведение.
+     */
+    function setHoveredProvince(provinceId) {
+        if (hoveredProvinceId === provinceId) {
+            return;
+        }
+
+        const previousProvinceId = hoveredProvinceId;
+
+        hoveredProvinceId = provinceId;
+
+        if (previousProvinceId) {
+            restyleProvince(previousProvinceId);
+        }
+
+        if (provinceId) {
+            restyleProvince(provinceId);
+        }
+    }
+
+    /**
      * Создаёт Leaflet GeoJSON-слой для тайла.
      */
     function createTileLayer(tileId, geojson) {
@@ -242,31 +283,62 @@ export function createProvinceRenderer({
             interactive: true,
             style: getFeatureStyle,
 
-            onEachFeature(feature, featureLayer) {
-                const provinceId =
-                    featureLayer.options.interactive = interactive;
-                    feature?.properties?.province_id;
+        onEachFeature(feature, featureLayer) {
+            // Получаем настоящий постоянный ID провинции.
+            const provinceId = feature?.properties?.province_id;
 
-                registerProvinceLayer(
-                    provinceId,
-                    featureLayer
+            if (!provinceId) {
+                console.warn(
+                    'ProvinceRenderer: у GeoJSON-фрагмента отсутствует province_id.',
+                    feature
                 );
+                return;
+            }
 
-                if (typeof onProvinceClick === 'function') {
-                    featureLayer.on('click', (event) => {
-                        if (!interactive) {
-                            return;
-                        }
+            featureLayer.options.interactive = interactive;
 
-                        onProvinceClick({
-                            provinceId,
-                            feature,
-                            layer: featureLayer,
-                            event,
-                        });
-                    });
+            // Регистрируем геометрический фрагмент.
+            registerProvinceLayer(
+                provinceId,
+                featureLayer
+            );
+
+            // Наведение мыши.
+            featureLayer.on('mouseover', () => {
+                if (!interactive) {
+                    return;
                 }
-            },
+
+                setHoveredProvince(provinceId);
+            });
+
+            // Уход мыши с полигона.
+            featureLayer.on('mouseout', () => {
+                if (!interactive) {
+                    return;
+                }
+
+                if (hoveredProvinceId === provinceId) {
+                    setHoveredProvince(null);
+                }
+            });
+
+            // Нажатие на полигон.
+            if (typeof onProvinceClick === 'function') {
+                featureLayer.on('click', (event) => {
+                    if (!interactive) {
+                        return;
+                    }
+
+                    onProvinceClick({
+                        provinceId,
+                        feature,
+                        layer: featureLayer,
+                        event,
+                    });
+                });
+            }
+        },
         });
 
         return layer;
@@ -431,15 +503,9 @@ async function highlightProvince(provinceId) {
 
     highlightedProvinceId = provinceId;
 
-    for (const layer of layers) {
-        layer.setStyle({
-            color: '#ffffff',
-            weight: 2,
-            opacity: 1,
-            fillColor: '#c9a7ff',
-            fillOpacity: 0.55,
-        });
+    restyleProvince(provinceId);
 
+    for (const layer of layers) {
         if (typeof layer.bringToFront === 'function') {
             layer.bringToFront();
         }
@@ -456,15 +522,14 @@ async function highlightProvince(provinceId) {
             return;
         }
 
-        const layers = provinceLayers.get(highlightedProvinceId);
-
-        if (layers) {
-            for (const layer of layers) {
-                layer.setStyle(style(layer.feature));
-            }
-        }
+        const previousProvinceId = highlightedProvinceId;
 
         highlightedProvinceId = null;
+
+        // Возвращаем обычный стиль.
+        // Если курсор всё ещё над провинцией,
+        // будет применён hover-стиль.
+        restyleProvince(previousProvinceId);
     }
 
     /**
@@ -529,12 +594,10 @@ async function highlightProvince(provinceId) {
             }
         }
 
-        if (!interactive && hoveredProvinceId) {
-            const previousProvinceId = hoveredProvinceId;
-
-            hoveredProvinceId = null;
-
-            restyleProvince(previousProvinceId);
+        // При отключении взаимодействия
+        // обязательно снимаем временное наведение.
+        if (!interactive) {
+            setHoveredProvince(null);
         }
 
         return interactive;
@@ -580,6 +643,7 @@ async function highlightProvince(provinceId) {
             highlightedProvinceId,
             visible,
             interactive,
+            hoveredProvinceId,
         };
     }
 
@@ -603,6 +667,7 @@ async function highlightProvince(provinceId) {
         pendingTiles.clear();
 
         highlightedProvinceId = null;
+        hoveredProvinceId = null;
     }
 
     // При перемещении и масштабировании карты

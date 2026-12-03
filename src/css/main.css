@@ -23,3 +23,8 @@
 @import 'components/trade-routes.css';
 @import 'components/trade-nodes.css';
 @import 'components/map-topbar.css';
+
+/* Исправление размеров Canvas провинций */
+.leaflet-newProvince-pane canvas {
+    max-width: none;
+}

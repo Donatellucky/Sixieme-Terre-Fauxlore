@@ -17,6 +17,10 @@ import {
 } from './map/spatial/province-style-engine.js';
 
 import {
+    getMapModeId
+} from './data/map-mode-state.js';
+
+import {
     loadObjects
 } from "./data/object-loader.js";
 
